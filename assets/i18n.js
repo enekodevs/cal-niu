@@ -9,6 +9,7 @@ const T = {
   nav_act:{ca:"Activitats",es:"Actividades",en:"Activities",eu:"Jarduerak",ga:"Gníomhaíochtaí"},
   nav_vol:{ca:"Voluntariat",es:"Voluntariado",en:"Volunteering",eu:"Boluntariotza",ga:"Obair dheonach"},
   nav_participa:{ca:"Contacte",es:"Contacto",en:"Contact",eu:"Kontaktua",ga:"Teagmháil"},
+  nav_botiga:{ca:"Botiga",es:"Tienda",en:"Shop",eu:"Denda",ga:"Siopa"},
   pa_wa_btn:{ca:"Escriu-nos per WhatsApp",es:"Escríbenos por WhatsApp",en:"Message us on WhatsApp",eu:"Idatzi WhatsApp bidez",ga:"Cuir teachtaireacht WhatsApp chugainn"},
   pa_wa_sub:{ca:"Resposta de persona a persona, aviat.",es:"Respuesta de persona a persona, pronto.",en:"A real reply from a real person, soon.",eu:"Pertsonatik pertsonarako erantzuna, laster.",ga:"Freagra ó dhuine fíor, go luath."},
   foot_tag:{ca:"Una antiga rectoria que torna a viure a Castellar del Riu, Berguedà.",es:"Una antigua rectoría que vuelve a vivir en Castellar del Riu, Berguedà.",en:"An old rectory coming back to life in Castellar del Riu, Berguedà.",eu:"Castellar del Riun (Berguedà) berriz biziberritzen ari den antzinako abadetxe bat.",ga:"Seanteach paróiste ag teacht ar ais chun beatha i Castellar del Riu, Berguedà."},

@@ -842,7 +842,7 @@ es:{
  'hero.body':'En Cal Niu puedes venir a hacer un taller, una estancia o un voluntariado, y apuntarte a las actividades que organizamos. Ahora también puedes echar una mano al proyecto reservando una camiseta: el dinero sirve para mantener la casa rectoral y para que las actividades puedan seguir.',
  'hero.cta':'Elige la camiseta','hero.more':'Conoce el proyecto','hero.cue':'Baja para empezar ↓','sec.intro':'Inicio',
  'step1.sr':'Paso 1 de 5: la camiseta','hl.tipus.sr':'Elige tu camiseta',
- 'copy.tipus':'Hay cinco modelos, todos de manga corta y a 22 €. Pasa el ratón por encima (o tócalos) para verlos por detrás y elige el que te guste. Después puedes cambiar el estampado, el color y la talla.',
+ 'copy.tipus':'Hay cinco modelos, todos de manga corta y a 18 €. Pasa el ratón por encima (o tócalos) para verlos por detrás y elige el que te guste. Después puedes cambiar el estampado, el color y la talla.',
  'note.prov':'Quién la hace','chips.tipus':'Modelos de camiseta colgados de la rama',
  'step2.sr':'Paso 2 de 5: el estampado','chips.motiu':'Estampado',
  'step3.sr':'Paso 3 de 5: el color','copy.color':'Seis colores sacados de lo que vemos cada día en Cal Niu. Haz girar la camiseta mientras eliges: el estampado cambia de color solo para que siempre se vea bien.','note.mat':'El material','chips.color':'Color',
@@ -955,7 +955,7 @@ en:{
  'hero.body':'At Cal Niu you can come for a workshop or a stay, volunteer, and join the activities we run. Now you can also support the project by reserving a T-shirt: the money helps us look after the old rectory and keep the activities going.',
  'hero.cta':'Choose your T-shirt','hero.more':'About the project','hero.cue':'Scroll down to start ↓','sec.intro':'Home',
  'step1.sr':'Step 1 of 5: the T-shirt','hl.tipus.sr':'Pick your T-shirt',
- 'copy.tipus':'There are five designs, all short-sleeved and €22 each. Hover over them (or tap them) to see the back, and pick the one you like. You can change the print, colour and size afterwards.',
+ 'copy.tipus':'There are five designs, all short-sleeved and €18 each. Hover over them (or tap them) to see the back, and pick the one you like. You can change the print, colour and size afterwards.',
  'note.prov':'Who makes it','chips.tipus':'T-shirt styles hanging from the branch',
  'step2.sr':'Step 2 of 5: the print','chips.motiu':'Print',
  'step3.sr':'Step 3 of 5: the colour','copy.color':'Six colours taken from what we see every day at Cal Niu. Spin the T-shirt while you choose: the print changes colour by itself so it always stands out.','note.mat':'The fabric','chips.color':'Colour',
@@ -1511,7 +1511,7 @@ var SHIRTP=[
  'M70 18 L40 30 L8 72 L34 92 L52 74 L52 200 Q52 206 58 206 L142 206 Q148 206 148 200 L148 74 L166 92 L192 72 L160 30 L130 18 Q100 44 70 18 Z'
 ];
 var TYPES=[
- {id:'curta',n:'Màniga curta',price:2200,len:0}
+ {id:'curta',n:'Màniga curta',price:1800,len:0}
 ];
 var MOTIFS=[
  {id:'niu',n:'Niu',desc:'El logo de Cal Niu, amb textura d\'estampa de fusta.',img:'assets/estampat-niu.png',box:[60,90,80,80]},
@@ -1775,7 +1775,7 @@ function selfTest(){
   var h2=orderHash(cartS,sample),c2=[makeLine(0,0,idxOf(COLORS,'salvia'),'M',3)];
   return Object.isFrozen(o.lines)&&Object.isFrozen(o.lines[0])&&Object.isFrozen(o.client)&&o.hash===h2&&orderHash(c2,sample)!==h2});
  t('serialitzador: capçalera, peces, totals i correu',function(){var o=buildOrder(cartS,sample,new Date(2026,10,13,18,42),Math.random),x=orderToText(o);
-  return (x.indexOf('RESERVA '+o.id+' · 13/11/2026')===0&&x.indexOf('2 × CURTA-NIU-SALVIA-M · Samarreta Niu, verd sàlvia, talla M · 44,00 €')>-1&&x.indexOf('Total: 44,00 €')>-1&&x.indexOf('Canal preferit: WhatsApp')>-1&&x.indexOf('Bizum')>-1&&orderToMailto(o).url.indexOf('mailto:')===0)||x});
+  return (x.indexOf('RESERVA '+o.id+' · 13/11/2026')===0&&x.indexOf('2 × CURTA-NIU-SALVIA-M · Samarreta Niu, verd sàlvia, talla M · 36,00 €')>-1&&x.indexOf('Total: 36,00 €')>-1&&x.indexOf('Canal preferit: WhatsApp')>-1&&x.indexOf('Bizum')>-1&&orderToMailto(o).url.indexOf('mailto:')===0)||x});
  t('correu massa llarg: es retalla però conserva el número',function(){var o=buildOrder(cartS,sample,new Date(),Math.random),big=Object.assign({},o,{notes:new Array(300).join('nota ')}),m=orderToMailto(big);
   return m.long===true&&m.url.length<1800&&m.url.indexOf(encodeURIComponent(o.id))>-1});
  t('contacte real: correu i WhatsApp sense pagament en línia',function(){var o=buildOrder(cartS,sample,new Date(2026,10,13,18,42),Math.random),m=orderToMailto(o).url,w=orderToWhatsapp(o),x=orderToText(o);
@@ -1785,14 +1785,14 @@ function selfTest(){
  t('reserva pendent: id maliciós descartat; vàlida es reconstrueix',function(){var o=buildOrder(cartS,sample,new Date(),Math.random);
   var bad=JSON.parse(JSON.stringify(o));bad.id='<img src=x onerror=1>';
   var m1=migrateStore(JSON.stringify({v:2,cart:[],order:bad,orders:[]}),null),m2=migrateStore(JSON.stringify({v:2,cart:[],order:o,orders:[]}),null);
-  return m1.order===null&&m2.order&&m2.order.id===o.id&&m2.order.totals.totalCents===4400});
+  return m1.order===null&&m2.order&&m2.order.id===o.id&&m2.order.totals.totalCents===3600});
  t('historial: entrades sense peces o total es filtren',function(){var o=buildOrder(cartS,sample,new Date(),Math.random),g=slimOrder(o),b1=Object.assign({},g);delete b1.lines;var b2=Object.assign({},g);delete b2.totalCents;
   return validHist(g)&&!validHist(b1)&&!validHist(b2)});
  t('confirmació: el text segueix el canal triat',function(){var o1=buildOrder(cartS,sample,new Date(),Math.random),o2=buildOrder(cartS,Object.assign({},sample,{canal:'Correu'}),new Date(),Math.random),o3=buildOrder(cartS,Object.assign({},sample,{canal:'Telèfon'}),new Date(),Math.random);
   var a=sentMsg(o1,'lead'),b=sentMsg(o2,'lead'),c=sentMsg(o3,'say');
   return (a.indexOf('WhatsApp')>-1&&a.indexOf('600112233')>-1&&a.indexOf('anna@')<0&&b.indexOf('anna@correu.cat')>-1&&b.indexOf('600112233')<0&&c.indexOf('600112233')>-1&&c.indexOf('anna@')<0)||a+' | '+b+' | '+c});
  t('correu llarg: resum compacte <=1800 amb nom, contacte i total',function(){var sh=Object.assign({},sample,{mode:'shipping',adr1:'Carrer Major 1',cp:'08001',poble:'Barcelona',prov:'Barcelona',notes:new Array(600).join('nota ')}),o=buildOrder(cartS,sh,new Date(),Math.random),m=orderToMailto(o),body=decodeURIComponent(m.url.split('&body=')[1]);
-  return (m.long===true&&m.url.length<=1800&&body.indexOf('Anna Puig')>-1&&body.indexOf('anna@correu.cat')>-1&&body.indexOf('600112233')>-1&&body.indexOf('Total: 48,90')>-1&&body.indexOf('Peces: 2')>-1&&body.indexOf('Canal preferit: WhatsApp')>-1&&body.indexOf('Detall complet')>-1&&body.indexOf('nota nota')<0)||body});
+  return (m.long===true&&m.url.length<=1800&&body.indexOf('Anna Puig')>-1&&body.indexOf('anna@correu.cat')>-1&&body.indexOf('600112233')>-1&&body.indexOf('Total: 40,90')>-1&&body.indexOf('Peces: 2')>-1&&body.indexOf('Canal preferit: WhatsApp')>-1&&body.indexOf('Detall complet')>-1&&body.indexOf('nota nota')<0)||body});
  t('esborrany: una preferència de pagament invàlida es neteja',function(){var k=BOTIGA.draftKey,old=sessionStorage.getItem(k),r;
   try{sessionStorage.setItem(k,JSON.stringify({step:2,d:Object.assign({},sample,{payPref:'Bitcoin',pay:'card'})}));loadDraft();var bad=D.payPref==='',pay=D.pay==='later';
    sessionStorage.setItem(k,JSON.stringify({step:2,d:Object.assign({},sample,{payPref:'Bizum'})}));loadDraft();r=bad&&pay&&D.payPref==='Bizum'}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Records Cal Niu · Samarretes per ajudar el projecte</title>
-<meta name="description" content="Samarretes de Cal Niu, l'antiga rectoria de Castellar del Riu (Berguedà). Tria el model, l'estampat, el color i la talla. Amb el que pagues ens ajudes a mantenir la casa i les activitats.">
+<meta name="description" content="Samarretes de Cal Niu, l'antiga rectoria de Castellar del Riu (Berguedà). Tria el model, l'estampat, el color i la talla. Amb el que aportes ens ajudes a mantenir la casa i les activitats.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -488,6 +488,17 @@ html.lock{overflow:hidden}html.lock body{overflow-x:clip}
  .ck-h{padding-top:max(18px,env(safe-area-inset-top))}
  #reserves{max-height:calc(100dvh - 24px)}
 }
+/* mòbil apaïsat: capçalera i peu compactes perquè el cos de la reserva tingui alçada i el botó de WhatsApp es vegi sencer */
+@media(orientation:landscape) and (max-height:500px){
+ #checkout{inset:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+ .ck-h{padding:6px 16px 6px}
+ .ck-h h2{font-size:20px;margin-top:2px}
+ .ck-steps{display:none}
+ .ck-b{padding:10px 16px 14px;gap:10px}
+ .ck-f{padding:6px 16px calc(6px + env(safe-area-inset-bottom))}
+ .ck-f .btn-pill,.ck-f .btn-line{min-height:40px}
+ .sendrow .btn-pill{min-height:44px}
+}
 @media(prefers-reduced-motion:reduce){
  .drawer,.scrim,.toast,.skip,#checkout,#reserves,dialog::backdrop{transition:none!important;animation:none!important}
  .en,.stk{transform:none!important}
@@ -714,6 +725,8 @@ header{background:color-mix(in srgb,var(--tint) calc((1 - var(--vid)) * 94%),tra
 .ann.addarr.fy svg{transform:scaleY(-1)}
 .ann.addarr.fx.fy svg{transform:scale(-1,-1)}
 @media(max-width:899px){.ann.addarr{display:flex}.ann.addarr svg{width:64px;height:34px}.stick>.nx-free{max-width:150px}.stick>.nx-free .note-lk{font-size:16px;padding:8px 11px 6px;min-height:40px;text-wrap:balance}}
+/* pantalles baixes de mòbil: la nota de paper es fa més estreta perquè càpiga al costat de la samarreta sense tapar el resum */
+@media(max-width:899px) and (max-height:700px){.stick>.nx-free{max-width:112px}.stick>.nx-free .note-lk{font-size:14px;padding:6px 8px 5px;min-height:32px}#pas-resum .copy .note-lk{font-size:14px;max-width:112px}}
 /* pas del color: ratolí amb la rodeta que baixa (o dit que llisca, en pantalles tàctils) i fletxa que gira; la frase només per a lectors de pantalla */
 .ann.shint svg{width:96px;height:56px}
 .ann.shint .sh-dot{fill:var(--clay-d);opacity:0;transition:opacity .12s}
@@ -747,7 +760,7 @@ var PD={ca:'',es:'',en:''};
 var I18N={
 ca:{
  'meta.title':'Records Cal Niu · Samarretes per ajudar el projecte',
- 'meta.desc':"Samarretes de Cal Niu, l'antiga rectoria de Castellar del Riu (Berguedà). Tria el model, l'estampat, el color i la talla. Amb el que pagues ens ajudes a mantenir la casa i les activitats.",
+ 'meta.desc':"Samarretes de Cal Niu, l'antiga rectoria de Castellar del Riu (Berguedà). Tria el model, l'estampat, el color i la talla. Amb el que aportes ens ajudes a mantenir la casa i les activitats.",
  'hl.hero':['Records','*Cal Niu'],'hl.tipus':['Tria la','*samarreta'],'hl.estampat':['Quin','disseny','*t\'agrada?'],'hl.color':['De quin','*color?'],'hl.talla':['Quina','*talla?'],'hl.resum':['T\'agrada','*així?'],
  'del.pickup':'Recollida a Cal Niu, Castellar del Riu','del.pickupShort':'Recollida a Cal Niu','del.ship':'Enviament a domicili','del.area':'península',
  'slot.0':'Dissabte matí','slot.1':'Diumenge tarda','slot.2':'Ho acordem per missatge',
@@ -793,7 +806,7 @@ ca:{
  'f.payPref':'Preferència de pagament','pay.nopref':'Sense preferència',
  
  'ok.real.later':'Entenc que això és una reserva: no pago res ara i l\'equip de Cal Niu em contactarà per confirmar-la, pagar-la i acordar l\'entrega.',
- 'step.1':'Dades','step.2':'Lliurament','step.3':'Revisió','stept.1':'Les teves dades','stept.2':'Com t\'arriba?','stept.3':'Revisa-ho i envia la reserva',
+ 'step.1':'Dades','step.2':'Lliurament','step.3':'Revisió','stept.1':'Les teves dades','stept.2':'Com t\'arriba?','stept.3':'Revisa-ho i prepara la reserva',
  'ck.final.later':'Preparar la reserva','ck.stepOf':'Pas {n} de 3 · {s}','back':'Enrere','ck.toReview':'Tornar a la revisió','cont':'Continuar',
  'ck.exitQ':'Vols sortir? Guardarem el que has escrit.','ck.stay':'Seguir aquí','ck.leave':'Sortir',
  'say.ship':'Enviament: {d}. Total: {t}.','say.pick':'Recollida a Cal Niu: gratuït. Total: {t}.','say.later':'Reserva i paga després.',
@@ -806,10 +819,10 @@ ca:{
  'done.pend.real':'<p class="lead"><b>No t\'hem cobrat res.</b> L\'equip de Cal Niu no la rebrà fins que l\'enviïs.</p><p class="hint">Envia-la ara per WhatsApp o per correu amb els botons de sota.</p>',
  
  
- 'done.sent.lead':'Enviada. Et confirmarem disponibilitat i pagament a <b>{email}</b>.','done.mail':'Envia per correu','done.wa':'Envia per WhatsApp','done.copy':'Copiar','done.dl':'Descarregar resum (.txt)','done.del':'Esborra aquesta reserva',
+ 'done.sent.lead':'Enviada. Et confirmarem disponibilitat i pagament per correu a <b>{email}</b>.','done.sent.lead.wa':'Enviada. Et confirmarem disponibilitat i pagament per WhatsApp al <b>{tel}</b>.','done.sent.lead.tel':'Enviada. Et confirmarem disponibilitat i pagament per telèfon al <b>{tel}</b>.','done.long':'La reserva és llarga: al correu hi anirà un resum i el detall complet es copia perquè l\'enganxis. Per WhatsApp arriba sencera.','done.mail':'Envia per correu','done.wa':'Envia per WhatsApp','done.copy':'Copiar','done.dl':'Descarregar resum (.txt)','done.del':'Esborra aquesta reserva',
  'done.tl1.real':'T\'escrivim per confirmar disponibilitat i pagament',
  'done.tl2':'Estampem per encàrrec · {p}','done.tl3.pick':'Recollida a Cal Niu','done.tl3.ship':'T\'arriba a {p}','done.msg':'Veure el missatge','done.msgA':'Resum de la reserva',
- 'done.saveClose':'Desa-la i tanca','done.sentBtn':'Ja l\'he enviada','done.home':'Tornar a l\'inici','done.sent.say':'Enviada. Et confirmarem disponibilitat i pagament a {email}.',
+ 'done.saveClose':'Desa-la i tanca','done.sentBtn':'Ja l\'he enviada','done.home':'Tornar a l\'inici','done.sent.say':'Enviada. Et confirmarem disponibilitat i pagament per correu a {email}.','done.sent.say.wa':'Enviada. Et confirmarem disponibilitat i pagament per WhatsApp al {tel}.','done.sent.say.tel':'Enviada. Et confirmarem disponibilitat i pagament per telèfon al {tel}.',
  'copy.ok':'Resum copiat.','copy.fail':'No s\'ha pogut copiar. Selecciona el text i copia\'l a mà.','dl.ok':'Resum descarregat.',
  'nav.0':'Inici','nav.1':'Peça','nav.2':'Estampat','nav.3':'Color','nav.4':'Talla','nav.5':'Reserva','nav.6':'FAQs','nav.step':'Pas {i}: {n}',
  'step.of5':'Pas {i} de 5','sn.prev':'Anterior: {s}','sn.next':'Següent: {s}','sn.stepN':'pas {i}, {n}',
@@ -820,13 +833,13 @@ ca:{
 },
 es:{
  'meta.title':'Recuerdos de Cal Niu · Camisetas para ayudar al proyecto',
- 'meta.desc':'Camisetas de Cal Niu, la antigua casa rectoral de Castellar del Riu (Berguedà). Elige el modelo, el estampado, el color y la talla. Con lo que pagas nos ayudas a mantener la casa y las actividades.',
+ 'meta.desc':'Camisetas de Cal Niu, la antigua casa rectoral de Castellar del Riu (Berguedà). Elige el modelo, el estampado, el color y la talla. Con lo que aportas nos ayudas a mantener la casa y las actividades.',
  'hl.hero':['Recuerdos','*de Cal Niu'],'hl.tipus':['Elige tu','*camiseta'],'hl.estampat':['¿Qué','diseño','*te gusta?'],'hl.color':['¿De qué','*color?'],'hl.talla':['¿Qué','*talla?'],'hl.resum':['¿Te gusta','*así?'],
  'skip.aria':'Accesos directos','skip.cfg':'Ir al configurador','skip.simple':'Versión sencilla, sin 3D','load':'Cargando…','nav.main':'Principal','hdr.cart':'Cesta','lang.aria':'Idioma',
  'ann.tipus':'luego puedes cambiar el estampado, el color y la talla','ann.estampat':'los diseños son nuestros','ann.color':'desplázate para girarla','ann.talla':'Cal Niu en la espalda',
  'dots.aria':'Pasos de la tienda','sn.aria':'Paso anterior y siguiente','sn.prevT':'Anterior','sn.nextT':'Siguiente','fallback':'Camiseta',
  'hero.eyebrow':'Tienda de Cal Niu · Castellar del Riu','hero.h1':'Recuerdos de Cal Niu',
- 'hero.body':'En Cal Niu puedes venir a hacer un taller, una estancia o un voluntariado, y apuntarte a las actividades que organizamos. Ahora también puedes echar una mano al proyecto comprando una camiseta: el dinero sirve para mantener la casa rectoral y para que las actividades puedan seguir.',
+ 'hero.body':'En Cal Niu puedes venir a hacer un taller, una estancia o un voluntariado, y apuntarte a las actividades que organizamos. Ahora también puedes echar una mano al proyecto reservando una camiseta: el dinero sirve para mantener la casa rectoral y para que las actividades puedan seguir.',
  'hero.cta':'Elige la camiseta','hero.more':'Conoce el proyecto','hero.cue':'Baja para empezar ↓','sec.intro':'Inicio',
  'step1.sr':'Paso 1 de 5: la camiseta','hl.tipus.sr':'Elige tu camiseta',
  'copy.tipus':'Hay cinco modelos, todos de manga corta y a 22 €. Pasa el ratón por encima (o tócalos) para verlos por detrás y elige el que te guste. Después puedes cambiar el estampado, el color y la talla.',
@@ -907,7 +920,7 @@ es:{
  'f.payPref':'Preferencia de pago','pay.nopref':'Sin preferencia',
  
  'ok.real.later':'Entiendo que esto es una reserva: no pago nada ahora y el equipo de Cal Niu me contactará para confirmarla, pagarla y acordar la entrega.',
- 'step.1':'Datos','step.2':'Entrega','step.3':'Revisión','stept.1':'Tus datos','stept.2':'¿Cómo quieres recibirla?','stept.3':'Revísalo y envía la reserva',
+ 'step.1':'Datos','step.2':'Entrega','step.3':'Revisión','stept.1':'Tus datos','stept.2':'¿Cómo quieres recibirla?','stept.3':'Revísalo y prepara la reserva',
  'ck.final.later':'Preparar la reserva','ck.stepOf':'Paso {n} de 3 · {s}','back':'Atrás','ck.toReview':'Volver a la revisión','cont':'Continuar',
  'ck.exitQ':'¿Quieres salir? Guardaremos lo que has escrito.','ck.stay':'Seguir aquí','ck.leave':'Salir',
  'say.ship':'Envío: {d}. Total: {t}.','say.pick':'Recogida en Cal Niu: gratis. Total: {t}.','say.later':'Reserva y paga después.',
@@ -920,10 +933,10 @@ es:{
  'done.pend.real':'<p class="lead"><b>No te hemos cobrado nada.</b> El equipo de Cal Niu no la recibirá hasta que la envíes.</p><p class="hint">Envíala ahora por WhatsApp o por correo con los botones de abajo.</p>',
  
  
- 'done.sent.lead':'Enviada. Te confirmaremos disponibilidad y pago en <b>{email}</b>.','done.mail':'Enviar por correo','done.wa':'Enviar por WhatsApp','done.copy':'Copiar','done.dl':'Descargar resumen (.txt)','done.del':'Borrar esta reserva',
+ 'done.sent.lead':'Enviada. Te confirmaremos disponibilidad y pago por correo en <b>{email}</b>.','done.sent.lead.wa':'Enviada. Te confirmaremos disponibilidad y pago por WhatsApp al <b>{tel}</b>.','done.sent.lead.tel':'Enviada. Te confirmaremos disponibilidad y pago por teléfono al <b>{tel}</b>.','done.long':'La reserva es larga: al correo irá un resumen y el detalle completo se copia para que lo pegues. Por WhatsApp llega entera.','done.mail':'Enviar por correo','done.wa':'Enviar por WhatsApp','done.copy':'Copiar','done.dl':'Descargar resumen (.txt)','done.del':'Borrar esta reserva',
  'done.tl1.real':'Te escribimos para confirmar disponibilidad y pago',
  'done.tl2':'Estampamos por encargo · {p}','done.tl3.pick':'Recogida en Cal Niu','done.tl3.ship':'Te llega a {p}','done.msg':'Ver el mensaje (en catalán, para el equipo)','done.msgA':'Resumen de la reserva',
- 'done.saveClose':'Guardar y cerrar','done.sentBtn':'Ya la he enviado','done.home':'Volver al inicio','done.sent.say':'Enviada. Te confirmaremos disponibilidad y pago en {email}.',
+ 'done.saveClose':'Guardar y cerrar','done.sentBtn':'Ya la he enviado','done.home':'Volver al inicio','done.sent.say':'Enviada. Te confirmaremos disponibilidad y pago por correo en {email}.','done.sent.say.wa':'Enviada. Te confirmaremos disponibilidad y pago por WhatsApp al {tel}.','done.sent.say.tel':'Enviada. Te confirmaremos disponibilidad y pago por teléfono al {tel}.',
  'copy.ok':'Resumen copiado.','copy.fail':'No se ha podido copiar. Selecciona el texto y cópialo a mano.','dl.ok':'Resumen descargado.',
  'nav.0':'Inicio','nav.1':'Prenda','nav.2':'Estampado','nav.3':'Color','nav.4':'Talla','nav.5':'Reserva','nav.6':'Dudas','nav.step':'Paso {i}: {n}',
  'step.of5':'Paso {i} de 5','sn.prev':'Anterior: {s}','sn.next':'Siguiente: {s}','sn.stepN':'paso {i}, {n}',
@@ -933,13 +946,13 @@ es:{
 },
 en:{
  'meta.title':'Cal Niu souvenirs · T-shirts that support the project',
- 'meta.desc':'T-shirts from Cal Niu, the old rectory in Castellar del Riu (Berguedà, Catalonia). Choose the style, print, colour and size. What you pay helps us look after the house and keep the activities going.',
+ 'meta.desc':'T-shirts from Cal Niu, the old rectory in Castellar del Riu (Berguedà, Catalonia). Choose the style, print, colour and size. What you contribute helps us look after the house and keep the activities going.',
  'hl.hero':['Souvenirs','from *Cal Niu'],'hl.tipus':['Pick your','*T-shirt'],'hl.estampat':['Which','print','*do you like?'],'hl.color':['Which','*colour?'],'hl.talla':['What','*size?'],'hl.resum':['Happy','*with it?'],
  'skip.aria':'Shortcuts','skip.cfg':'Skip to the T-shirt builder','skip.simple':'Simple version, no 3D','load':'Loading…','nav.main':'Main','hdr.cart':'Basket','lang.aria':'Language',
  'ann.tipus':'you can change the print, colour and size later','ann.estampat':'our own designs','ann.color':'scroll to spin it','ann.talla':'Cal Niu on the back',
  'dots.aria':'Shop steps','sn.aria':'Previous and next step','sn.prevT':'Back','sn.nextT':'Next','fallback':'T-shirt',
  'hero.eyebrow':'Cal Niu shop · Castellar del Riu','hero.h1':'Souvenirs from Cal Niu',
- 'hero.body':'At Cal Niu you can come for a workshop or a stay, volunteer, and join the activities we run. Now you can also support the project by buying a T-shirt: the money helps us look after the old rectory and keep the activities going.',
+ 'hero.body':'At Cal Niu you can come for a workshop or a stay, volunteer, and join the activities we run. Now you can also support the project by reserving a T-shirt: the money helps us look after the old rectory and keep the activities going.',
  'hero.cta':'Choose your T-shirt','hero.more':'About the project','hero.cue':'Scroll down to start ↓','sec.intro':'Home',
  'step1.sr':'Step 1 of 5: the T-shirt','hl.tipus.sr':'Pick your T-shirt',
  'copy.tipus':'There are five designs, all short-sleeved and €22 each. Hover over them (or tap them) to see the back, and pick the one you like. You can change the print, colour and size afterwards.',
@@ -1020,7 +1033,7 @@ en:{
  'f.payPref':'Payment preference','pay.nopref':'No preference',
  
  'ok.real.later':'I understand this is a reservation: I don’t pay anything now and the Cal Niu team will contact me to confirm it, take payment and arrange delivery.',
- 'step.1':'Details','step.2':'Delivery','step.3':'Review','stept.1':'Your details','stept.2':'How will you get it?','stept.3':'Check it and send the reservation',
+ 'step.1':'Details','step.2':'Delivery','step.3':'Review','stept.1':'Your details','stept.2':'How will you get it?','stept.3':'Check it and prepare the reservation',
  'ck.final.later':'Prepare reservation','ck.stepOf':'Step {n} of 3 · {s}','back':'Back','ck.toReview':'Back to review','cont':'Continue',
  'ck.exitQ':'Leave now? We’ll keep what you’ve typed.','ck.stay':'Stay here','ck.leave':'Leave',
  'say.ship':'Delivery: {d}. Total: {t}.','say.pick':'Collection at Cal Niu: free. Total: {t}.','say.later':'Reserve now, pay later.',
@@ -1033,10 +1046,10 @@ en:{
  'done.pend.real':'<p class="lead"><b>We haven’t charged you anything.</b> The Cal Niu team won’t receive it until you send it.</p><p class="hint">Send it now by WhatsApp or by email with the buttons below.</p>',
  
  
- 'done.sent.lead':'Sent. We’ll confirm availability and payment at <b>{email}</b>.','done.mail':'Send by email','done.wa':'Send by WhatsApp','done.copy':'Copy','done.dl':'Download summary (.txt)','done.del':'Delete this reservation',
+ 'done.sent.lead':'Sent. We’ll confirm availability and payment by email at <b>{email}</b>.','done.sent.lead.wa':'Sent. We’ll confirm availability and payment by WhatsApp on <b>{tel}</b>.','done.sent.lead.tel':'Sent. We’ll confirm availability and payment by phone on <b>{tel}</b>.','done.long':'This reservation is long: the email will carry a summary and the full details are copied for you to paste. On WhatsApp it arrives whole.','done.mail':'Send by email','done.wa':'Send by WhatsApp','done.copy':'Copy','done.dl':'Download summary (.txt)','done.del':'Delete this reservation',
  'done.tl1.real':'We get in touch to confirm availability and payment',
  'done.tl2':'We print to order · {p}','done.tl3.pick':'Collection at Cal Niu','done.tl3.ship':'Delivered to {p}','done.msg':'See the message (in Catalan, for the team)','done.msgA':'Reservation summary',
- 'done.saveClose':'Save and close','done.sentBtn':'I’ve sent it','done.home':'Back to the start','done.sent.say':'Sent. We’ll confirm availability and payment at {email}.',
+ 'done.saveClose':'Save and close','done.sentBtn':'I’ve sent it','done.home':'Back to the start','done.sent.say':'Sent. We’ll confirm availability and payment by email at {email}.','done.sent.say.wa':'Sent. We’ll confirm availability and payment by WhatsApp on {tel}.','done.sent.say.tel':'Sent. We’ll confirm availability and payment by phone on {tel}.',
  'copy.ok':'Summary copied.','copy.fail':'Couldn’t copy it. Select the text and copy it by hand.','dl.ok':'Summary downloaded.',
  'nav.0':'Home','nav.1':'Item','nav.2':'Print','nav.3':'Colour','nav.4':'Size','nav.5':'Reserve','nav.6':'FAQs','nav.step':'Step {i}: {n}',
  'step.of5':'Step {i} of 5','sn.prev':'Back: {s}','sn.next':'Next: {s}','sn.stepN':'step {i}, {n}',
@@ -1229,7 +1242,7 @@ check();
     <div class="hero-col">
       <p class="eyebrow" data-i18n="hero.eyebrow">Botiga de Cal Niu · Castellar del Riu</p>
       <h1 aria-label="Records Cal Niu" data-i18n-hl="hl.hero"><span class="ln" aria-hidden="true"><span>Records</span></span><span class="ln" aria-hidden="true"><span><em>Cal Niu</em></span></span></h1>
-      <p class="hero-body" data-i18n="hero.body">A Cal Niu pots venir a fer un taller, una estada o un voluntariat, i apuntar-te a les activitats que organitzem. Ara també pots donar un cop de mà al projecte comprant una samarreta: els diners serveixen per mantenir la rectoria i perquè les activitats puguin continuar.</p>
+      <p class="hero-body" data-i18n="hero.body">A Cal Niu pots venir a fer un taller, una estada o un voluntariat, i apuntar-te a les activitats que organitzem. Ara també pots donar un cop de mà al projecte reservant una samarreta: els diners serveixen per mantenir la rectoria i perquè les activitats puguin continuar.</p>
       <div class="hero-acts"><a class="btn-pill" id="heroCta" href="#pas-tipus" data-i18n="hero.cta">Tria la samarreta</a><a class="btn-line" href="https://calniu.com" data-i18n="hero.more">Coneix el projecte</a></div>
       <p class="cue" aria-hidden="true" data-i18n="hero.cue">Baixa per començar ↓</p>
     </div>
@@ -1717,9 +1730,21 @@ function orderToMailto(o){
  var base='mailto:'+BOTIGA.contact.email+'?subject='+encodeURIComponent('Reserva '+o.id)+'&body=';
  var url=base+encodeURIComponent(orderToText(o));
  if(url.length<=1800)return{url:url,long:false};
- return{url:base+encodeURIComponent('Reserva '+o.id+'\n\nEl resum complet s\'ha copiat: enganxa\'l aquí.'),long:true};
+ var n=0;o.lines.forEach(function(x){n+=x.qty});
+ var poble=(o.delivery&&o.delivery.address&&o.delivery.address.poble)||'',notes=0;
+ function compact(withTown){
+  var ent=o.delivery.mode==='pickup'?'Recollida a Cal Niu':'Enviament a domicili'+(withTown&&poble?' ('+poble.slice(0,40)+')':'');
+  return base+encodeURIComponent(['Reserva '+o.id,'','Nom: '+o.client.nom,'Correu: '+o.client.email,'Telèfon: '+(o.client.tel||'—'),'Canal preferit: '+o.client.canal,'Lliurament: '+ent,'Peces: '+n,'Total: '+eurT(o.totals.totalCents),'','Detall complet: enganxa\'l a sota (ja s\'ha copiat)'].join('\n'));
+ }
+ var u=compact(true);if(u.length>1800)u=compact(false);
+ return{url:u,long:true};
 }
 function orderToWhatsapp(o){return 'https://wa.me/'+BOTIGA.contact.whatsapp+'?text='+encodeURIComponent(orderToText(o))}
+/* missatge de confirmació segons el canal que ha triat el client (correu, WhatsApp o telèfon) */
+function sentMsg(o,kind){
+ var c=o.client.canal,tel=o.client.tel,suf=(c==='WhatsApp'&&tel)?'.wa':(c==='Telèfon'&&tel)?'.tel':'',k='done.sent.'+kind+suf,esc=kind==='lead'?h:function(x){return x};
+ return _t(k,{email:esc(o.client.email),tel:esc(tel||'')});
+}
 function stateLabel(e){var k='st.'+e,s=_t(k);return s===k?e:s}
 /* ===== fi de la lògica pura ===== */
 /* autoprova: ?test=1 → PASS/FAIL a la consola (no toca localStorage) */
@@ -1763,6 +1788,15 @@ function selfTest(){
   return m1.order===null&&m2.order&&m2.order.id===o.id&&m2.order.totals.totalCents===4400});
  t('historial: entrades sense peces o total es filtren',function(){var o=buildOrder(cartS,sample,new Date(),Math.random),g=slimOrder(o),b1=Object.assign({},g);delete b1.lines;var b2=Object.assign({},g);delete b2.totalCents;
   return validHist(g)&&!validHist(b1)&&!validHist(b2)});
+ t('confirmació: el text segueix el canal triat',function(){var o1=buildOrder(cartS,sample,new Date(),Math.random),o2=buildOrder(cartS,Object.assign({},sample,{canal:'Correu'}),new Date(),Math.random),o3=buildOrder(cartS,Object.assign({},sample,{canal:'Telèfon'}),new Date(),Math.random);
+  var a=sentMsg(o1,'lead'),b=sentMsg(o2,'lead'),c=sentMsg(o3,'say');
+  return (a.indexOf('WhatsApp')>-1&&a.indexOf('600112233')>-1&&a.indexOf('anna@')<0&&b.indexOf('anna@correu.cat')>-1&&b.indexOf('600112233')<0&&c.indexOf('600112233')>-1&&c.indexOf('anna@')<0)||a+' | '+b+' | '+c});
+ t('correu llarg: resum compacte <=1800 amb nom, contacte i total',function(){var sh=Object.assign({},sample,{mode:'shipping',adr1:'Carrer Major 1',cp:'08001',poble:'Barcelona',prov:'Barcelona',notes:new Array(600).join('nota ')}),o=buildOrder(cartS,sh,new Date(),Math.random),m=orderToMailto(o),body=decodeURIComponent(m.url.split('&body=')[1]);
+  return (m.long===true&&m.url.length<=1800&&body.indexOf('Anna Puig')>-1&&body.indexOf('anna@correu.cat')>-1&&body.indexOf('600112233')>-1&&body.indexOf('Total: 48,90')>-1&&body.indexOf('Peces: 2')>-1&&body.indexOf('Canal preferit: WhatsApp')>-1&&body.indexOf('Detall complet')>-1&&body.indexOf('nota nota')<0)||body});
+ t('esborrany: una preferència de pagament invàlida es neteja',function(){var k=BOTIGA.draftKey,old=sessionStorage.getItem(k),r;
+  try{sessionStorage.setItem(k,JSON.stringify({step:2,d:Object.assign({},sample,{payPref:'Bitcoin',pay:'card'})}));loadDraft();var bad=D.payPref==='',pay=D.pay==='later';
+   sessionStorage.setItem(k,JSON.stringify({step:2,d:Object.assign({},sample,{payPref:'Bizum'})}));loadDraft();r=bad&&pay&&D.payPref==='Bizum'}
+  finally{if(old===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,old);D=blankD()}return r});
  var pass=res.filter(Boolean).length;
  console[pass===res.length?'info':'error']('AUTOPROVA: '+pass+'/'+res.length+(pass===res.length?' PASS':' FAIL'));
  window.__selftest={pass:pass,total:res.length};
@@ -2114,7 +2148,7 @@ el('order').addEventListener('click',function(){
 var D=blankD(),view='steps',step=1,retTo=0,exitAsk=false,ckOpener=null,draftTm=0,ERRICO='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>';
 function blankD(){return{nom:'',email:'',tel:'',canal:'Correu',mode:'pickup',slot:BOTIGA.pickup.slots[0],adr1:'',adr2:'',cp:'',poble:'',prov:'',notes:'',pay:'later',payPref:'',ok:false}}
 function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function loadDraft(){try{var j=JSON.parse(sessionStorage.getItem(BOTIGA.draftKey));if(j&&j.d){D=Object.assign(blankD(),j.d);D.ok=false;D.pay='later';return j.step||1}}catch(e){}return 1}
+function loadDraft(){try{var j=JSON.parse(sessionStorage.getItem(BOTIGA.draftKey));if(j&&j.d){D=Object.assign(blankD(),j.d);D.ok=false;D.pay='later';if(BOTIGA.payLater.indexOf(D.payPref)<0)D.payPref='';return j.step||1}}catch(e){}return 1}
 function saveDraftSoon(){clearTimeout(draftTm);draftTm=setTimeout(function(){try{sessionStorage.setItem(BOTIGA.draftKey,JSON.stringify({d:D,step:step}))}catch(e){}},300)}
 function clearDraft(){clearTimeout(draftTm);try{sessionStorage.removeItem(BOTIGA.draftKey)}catch(e){}D=blankD()}
 function telDigits(){return telDigitsOf(D.tel)}
@@ -2350,8 +2384,8 @@ function renderDone(){
  setHead(pending?_t('done.almost'):_t('done.sent'),_t('done.thanks',{n:nm}),false);
  var b='<p class="sticker"><span class="sr">'+_t('res.num')+'</span>'+h(o.id)+'</p>';
  if(pending)b+=_t('done.pend.real');
- else b+='<p class="lead">'+_t('done.sent.lead',{email:h(o.client.email)})+'</p>';
- if(!sent)b+='<div class="sendrow"><a class="btn-pill" id="ckWa" href="'+orderToWhatsapp(o)+'" target="_blank" rel="noopener">'+_t('done.wa')+'</a><a class="btn-pill alt" id="ckMail" href="'+orderToMailto(o).url+'">'+_t('done.mail')+'</a><button type="button" class="btn-pill alt" id="ckCopy">'+_t('done.copy')+'</button></div><p class="ok" id="ok" role="status"></p><p><button type="button" class="btn-line" id="ckDl">'+_t('done.dl')+'</button></p>'+(pending?'<p><button type="button" class="btn-line" id="ckDel">'+_t('done.del')+'</button></p>':'');
+ else b+='<p class="lead">'+sentMsg(o,'lead')+'</p>';
+ if(!sent)b+='<div class="sendrow"><a class="btn-pill" id="ckWa" href="'+orderToWhatsapp(o)+'" target="_blank" rel="noopener">'+_t('done.wa')+'</a><a class="btn-pill alt" id="ckMail" href="'+orderToMailto(o).url+'">'+_t('done.mail')+'</a><button type="button" class="btn-pill alt" id="ckCopy">'+_t('done.copy')+'</button></div>'+(orderToMailto(o).long?'<p class="hint" id="ckLong">'+_t('done.long')+'</p>':'')+'<p class="ok" id="ok" role="status"></p><p><button type="button" class="btn-line" id="ckDl">'+_t('done.dl')+'</button></p>'+(pending?'<p><button type="button" class="btn-line" id="ckDel">'+_t('done.del')+'</button></p>':'');
  b+='<ol class="tl"><li>'+_t('done.tl1.real')+'</li><li>'+h(_t('done.tl2',{p:_t('prod.short')}))+'</li><li>'+(o.delivery.mode==='pickup'?_t('done.tl3.pick'):h(_t('done.tl3.ship',{p:o.delivery.address.poble})))+'</li></ol>';
  b+='<details class="msg"><summary>'+_t('done.msg')+'</summary><textarea id="summary" readonly aria-label="'+h(_t('done.msgA'))+'" lang="ca">'+h(txt)+'</textarea></details>';
  el('ckBody').innerHTML=b;
@@ -2362,7 +2396,7 @@ function renderDone(){
 function removeOrderLines(o){o.lines.forEach(function(l){var i=findIdx(l.sku);if(i<0)return;cart[i].qty-=l.qty;if(cart[i].qty<=0)cart.splice(i,1)})}
 function markSent(){
  var o=store.order;if(!o)return;o.estat='enviada';store.orders=pushHistory(store.orders,o);removeOrderLines(o);save();clearDraft();render();
- renderDone();focusTitle();celebrate();say(_t('done.sent.say',{email:o.client.email}));
+ renderDone();focusTitle();celebrate();say(sentMsg(o,'say'));
 }
 function copyOrder(){
  var ta=el('summary'),ok=el('ok');function done(m){if(ok)ok.textContent=m}
@@ -3731,7 +3765,7 @@ function start(THREE) {
     const low = CN.mobile && rz > 0 ? resumLow() : null, vhL = window.innerHeight;
     let rzMob = 0.1; lowLift = 0;
     // a distància d la samarreta visible (amb mànigues i ombra) fa ~1,2·fr·dH/d de l'alçada: es busca la d que la deixa dins la franja
-    if (low) { const band = Math.max(90, low.bot - low.top - 16); rzMob = Math.max(0.1, (1.2 * fr * dH * vhL / band) / Math.max(dW, dH) - 1); lowLift =rz * Math.max(0, 0.39 * vhL - (low.top + low.bot) / 2); }
+    if (low) { const band = Math.max(90, low.bot - low.top - 16 - 40); rzMob = Math.max(0.1, (1.2 * fr * dH * vhL / band) / Math.max(dW, dH) - 1); lowLift =rz * Math.max(0, 0.39 * vhL - (low.top + low.bot - 40) / 2); }
     const rzT = rz * (CN.mobile ? rzMob : (resumTall() ? 0.07 : 0));
     resZ += (rzT - resZ) * (reduced ? 1 : 1 - Math.exp(-dt * 5));
     let dist = Math.max(dW, dH * (CN.mobile ? 1 : pose.zoom)) * (1 + resZ);

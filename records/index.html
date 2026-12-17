@@ -2,7 +2,6 @@
 <html lang="ca" class="loading">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><!-- treure quan la botiga es publiqui de veritat -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Records Cal Niu · Samarretes per ajudar el projecte</title>
 <meta name="description" content="Samarretes de Cal Niu, l'antiga rectoria de Castellar del Riu (Berguedà). Tria el model, l'estampat, el color i la talla. Amb el que pagues ens ajudes a mantenir la casa i les activitats.">
@@ -423,11 +422,6 @@ html .it select,html .ck select{-webkit-appearance:none;appearance:none;backgrou
 .big .tt dd{font-size:30px}
 .cb{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5;cursor:pointer}
 .cb input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ink)}
-.testbadge{background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;font-size:15px}
-.paybox{border:1px solid var(--line);border-radius:16px;background:var(--warm);padding:18px;display:grid;gap:10px}
-.paybox .pt{font-size:22px}
-.paybox .tot{border-top:1px solid var(--line);padding-top:10px}
-.paybox .note2{font-size:14px;color:var(--mute);line-height:1.5}
 .sticker{justify-self:start;background:var(--gold);color:var(--ink);font:500 28px/1 'Fraunces',Georgia,serif;letter-spacing:.06em;padding:12px 20px;border-radius:12px;transform:rotate(-2deg);margin:4px 0}
 .status{justify-self:start;border:1.5px solid var(--sage);color:var(--sage-d);border-radius:40px;padding:4px 14px;font-weight:500;font-size:14px}
 .lead{font-size:17px;line-height:1.5}
@@ -500,7 +494,7 @@ html.lock{overflow:hidden}html.lock body{overflow-x:clip}
  .ann,.ann *{transition:none!important}
  html{scroll-behavior:auto}
 }
-/* ===== Fase 4: avís de proves, material i proveïdor, terminis, impacte, preguntes, legal ===== */
+/* ===== Fase 4: avís informatiu, material i proveïdor, terminis, impacte, preguntes, legal ===== */
 .pd{display:inline-block;font:500 .82em/1.3 'Jost',system-ui,sans-serif;letter-spacing:.04em;padding:1px 8px;border-radius:6px;background:rgba(184,147,87,.22);border:1px dashed var(--gold);color:#6b5230;white-space:nowrap}
 .info{position:relative;z-index:20;background:var(--tint);transition:background-color .7s ease;color:var(--ink);padding:0}
 .info section{padding:88px 0 40px;scroll-margin-top:24px}
@@ -749,7 +743,7 @@ header{background:color-mix(in srgb,var(--tint) calc((1 - var(--vid)) * 94%),tra
    - El missatge per a l'equip (orderToText) i els noms dels estampats es queden sempre en català. */
 (function(){
 var KEY='calniu.botiga.lang',LANGS=['ca','es','en'],LOC={ca:'ca-ES',es:'es-ES',en:'en-GB'};
-var PD={ca:'<span class="pd">[pendent]</span>',es:'<span class="pd">[pendiente]</span>',en:'<span class="pd">[pending]</span>'};
+var PD={ca:'',es:'',en:''};
 var I18N={
 ca:{
  'meta.title':'Records Cal Niu · Samarretes per ajudar el projecte',
@@ -765,14 +759,14 @@ ca:{
  'mdesc.niu':'El logo de Cal Niu, amb textura d\'estampa de fusta.','mdesc.fulla':'Una fulla de roure, amb textura d\'estampa.','mdesc.tomaquera':'Una tomaquera amb estil de linogravat.','mdesc.eines':'Aixada, rascle, forca, pala i falç, en silueta.','mdesc.influencer':'«Influencer de tomaqueres», amb lletres de segell. Per a qui té més seguidors a l\'hort que a les xarxes.','mdesc.faltacamp':'«Et falta camp», amb un paisatge de camps i masia en estil de linogravat.',
  'v.pen':'De moment només enviem a la península. Tria la recollida o escriu-nos.',
  'v.nom':'Ens falta el teu nom.','v.email':'Aquest correu no sembla complet (exemple: nom@domini.cat).','v.tel.ship':'Per a l\'enviament necessitem un telèfon de 9 xifres.','v.tel.canal':'Per respondre\'t per {c} necessitem un telèfon de 9 xifres.','v.tel.digits':'El telèfon ha de tenir 9 xifres.','v.adr1':'Ens falta l\'adreça.','v.cp':'El codi postal ha de tenir 5 xifres.','v.poble':'Ens falta la població.','v.pay':'Tria com vols pagar.','v.ok':'Marca la casella per continuar.',
- 'st.preparada':'Preparada, sense enviar','st.enviada':'Enviada, pendent de resposta','st.pagada-prova':'Pagada (prova), sense cap càrrec',
+ 'st.preparada':'Preparada, sense enviar','st.enviada':'Enviada, pendent de resposta',
  'notice':'Hem tret {n} articles que ja no estan disponibles','notice.one':'Hem tret {n} article que ja no està disponible',
  'a.color':'Color {c}','sum.tbd':'Per triar','add.first':'Primer tria la talla.','added':'Afegida a la cistella.',
  'desc':'Samarreta de màniga curta, estampat {m}, color {c}, {s}','desc.size':'talla {s}','desc.nosize':'talla sense triar',
  'say.model':'Has triat: {n}','say.t':'Has triat: {t}','say.m':'Has triat l\'estampat {m}','say.c':'Has triat el color {c}','say.s':'Has triat la talla {s}',
  'line.title':'Samarreta {m}','line.full':'Samarreta {m}, {c}, talla {s}','line.meta':'Estampat: {m} · Color: {c}',
  'items':'{n} articles','items.one':'{n} article','cart.sub':'Subtotal ({items})',
- 'cart.why.test':'És una reserva de prova: no es cobra res, ni ara ni al pas final.','cart.why.real':'És una reserva: no es cobra res en línia fins que tu ho triïs al pas final.','cart.why.empty':'Afegeix almenys una samarreta per poder continuar.',
+ 'cart.why.real':'És una reserva: no es paga res en línia. L\'envies per WhatsApp o per correu.','cart.why.empty':'Afegeix almenys una samarreta per poder continuar.',
  'cart.mem':'No podem recordar la cistella en aquest navegador.','cart.ban':'Tens la reserva {id} sense enviar','cart.ban.changed':' (amb les peces d\'abans; la cistella ha canviat)','cart.ban.open':'Obre-la',
  'cart.empty':'La cistella encara és buida.','cart.empty.cta':'Dissenya la teva samarreta','lbl.size':'Talla',
  'a.sizeOf':'Talla de {n}','a.qtyOf':'Quantitat de {n}: {q}','a.dec':'Treu una unitat de {n}','a.inc':'Afegeix una unitat de {n}','a.rm':'Elimina {n}','cart.rm':'Eliminar','cart.max':'Màxim {n} per peça. Si en vols més, escriu-nos.',
@@ -787,39 +781,39 @@ ca:{
  'cart.emptySay':'La cistella és buida: afegeix una samarreta per continuar.',
  'ck.changed':'La cistella ha canviat en una altra pestanya. Revisa-la abans de continuar.','ck.emptied':'La cistella és buida: no es pot fer cap reserva.',
  'ck.errs':'Revisa què falta:','ck.sum':'Veure la comanda · {t}','opt':'(opcional)',
- 'f.nom':'Nom i cognoms','f.email':'Correu','f.email.h.test':'Quan la botiga s\'obri, és on et respondrem.','f.email.h.real':'Hi rebràs la resposta de l\'equip.','f.tel':'Telèfon','f.tel.h':'9 xifres, amb o sense +34. Obligatori si tries l\'enviament, WhatsApp o telèfon.',
- 'f.canal.test':'Per on preferiràs que et responguem?','f.canal.real':'Per on prefereixes que et responguem?',
- 'ck.priv.test':'Només per gestionar la reserva. Es guarda només en aquest navegador; la pots esborrar des de «Les meves reserves».','ck.priv.real':'Només per gestionar la reserva; es queda al teu navegador només fins que enviïs la reserva.',
- 'ck.pick.sub':'Gratuït. Quedem un dia que ens vagi bé a tots dos.','ck.ship.left':'Et falten {x} per a l\'enviament gratuït (import mínim provisional).','ck.ship.free':'Enviament gratuït: has arribat a {x}.','ck.how':'Com vols rebre-la?',
+ 'f.nom':'Nom i cognoms','f.email':'Correu','f.email.h.real':'Hi rebràs la resposta de l\'equip.','f.tel':'Telèfon','f.tel.h':'9 xifres, amb o sense +34. Obligatori si tries l\'enviament, WhatsApp o telèfon.',
+ 'f.canal.real':'Per on prefereixes que et responguem?',
+ 'ck.priv.real':'Només per gestionar la reserva. Les dades només arriben a l\'equip de Cal Niu quan envies la reserva per WhatsApp o per correu.',
+ 'ck.pick.sub':'Gratuït. Quedem un dia que ens vagi bé a tots dos.','ck.ship.left':'Et falten {x} per a l\'enviament gratuït.','ck.ship.free':'Enviament gratuït: has arribat a {x}.','ck.how':'Com vols rebre-la?',
  'f.slot':'Franja preferida','f.adr1':'Adreça','f.adr2':'Pis, porta… ','f.cp':'Codi postal','f.poble':'Població','f.prov':'Província','f.notes':'Notes per a l\'equip',
  'rv.items':'Les teves peces','a.editItems':'Editar les peces','edit':'Editar','th.item':'Peça','th.size':'Talla','th.qty':'Qt.','th.price':'Preu',
  'rv.contact':'Contacte','a.editContact':'Editar el contacte','rv.via':'Et responem per: {c}','rv.del':'Lliurament','a.editDel':'Editar el lliurament','rv.notes':'Notes: {x}','sub':'Subtotal','free':'Gratuït','free.l':'gratuït','total':'Total',
- 'pay.how':'Com vols pagar?','pay.card':'Paga ara amb targeta','pay.card.sub':'Amb Stripe. De moment, mode de prova: no es fa cap càrrec.','pay.later':'Reserva i paga després',
- 'pay.later.sub.test':'Formes previstes, pendents de confirmar: {list}. De moment no t\'escriurem: és una prova.','pay.later.sub.real':'Et diem com pagar quan t\'escrivim: {list}.',
+ 'pay.how':'Pagament','pay.later':'Reserva i paga després',
+ 'pay.later.sub.real':'Les formes de pagament ({list}) les acordem amb tu per WhatsApp o correu. No es paga res en línia.',
  'f.payPref':'Preferència de pagament','pay.nopref':'Sense preferència',
- 'ok.test.card':'Entenc que és una prova: no es fa cap càrrec de veritat i no s\'envia res a l\'equip de Cal Niu.','ok.test.later':'Entenc que això és una prova: no pago res ara i la reserva queda guardada només en aquest navegador; ningú de Cal Niu la rebrà encara.',
- 'ok.real.card':'Entenc que és una prova: no es fa cap càrrec de veritat i l\'equip de Cal Niu em contactarà per confirmar la reserva i acordar l\'entrega.','ok.real.later':'Entenc que això és una reserva: no pago res ara i l\'equip de Cal Niu em contactarà per confirmar-la, pagar-la i acordar l\'entrega.',
- 'step.1':'Dades','step.2':'Lliurament','step.3':'Revisió','stept.1':'Les teves dades','stept.2':'Com t\'arriba?','stept.3':'Revisa-ho i tria com pagar',
- 'ck.final.card':'Continuar al pagament de prova','ck.final.later':'Preparar la reserva','ck.final.later.test':'Desar la reserva','ck.stepOf':'Pas {n} de 3 · {s}','back':'Enrere','ck.toReview':'Tornar a la revisió','cont':'Continuar',
+ 
+ 'ok.real.later':'Entenc que això és una reserva: no pago res ara i l\'equip de Cal Niu em contactarà per confirmar-la, pagar-la i acordar l\'entrega.',
+ 'step.1':'Dades','step.2':'Lliurament','step.3':'Revisió','stept.1':'Les teves dades','stept.2':'Com t\'arriba?','stept.3':'Revisa-ho i envia la reserva',
+ 'ck.final.later':'Preparar la reserva','ck.stepOf':'Pas {n} de 3 · {s}','back':'Enrere','ck.toReview':'Tornar a la revisió','cont':'Continuar',
  'ck.exitQ':'Vols sortir? Guardarem el que has escrit.','ck.stay':'Seguir aquí','ck.leave':'Sortir',
- 'say.ship':'Enviament: {d}. Total: {t}.','say.pick':'Recollida a Cal Niu: gratuït. Total: {t}.','say.card':'Pagament amb targeta, mode de prova.','say.later':'Reserva i paga després.',
+ 'say.ship':'Enviament: {d}. Total: {t}.','say.pick':'Recollida a Cal Niu: gratuït. Total: {t}.','say.later':'Reserva i paga després.',
  'ck.delQ':'Esborrarem aquesta reserva d\'aquest navegador, amb les dades personals. Segur?','ck.deleted':'Reserva esborrada.',
  'ck.replaceQ':'Ja tens la reserva {id} sense enviar. Si continues, la substituirem per aquesta.','cancel':'Cancel·la','ck.replace':'Substitueix-la',
- 'say.paid':'Pagada (prova). Reserva {id}. No s\'ha fet cap càrrec.','say.prepared':'Reserva {id} preparada. De moment només es guarda en aquest navegador.',
- 'pay.eyebrow':'Pagament','pay.title':'Pagament amb targeta','pay.badge':'Mode de prova: no es fa cap càrrec.','pay.note':'Aquí és on Stripe mostraria el seu formulari de targeta. Aquesta pantalla és una simulació: no hi ha cap camp de targeta i no s\'envia res enlloc.','pay.back':'Tornar enrere','pay.sim':'Simular pagament','pay.say':'Pantalla de pagament de prova. No es fa cap càrrec.',
- 'done.almost':'Gairebé fet','done.testDone':'Prova feta','done.done':'Reserva feta','done.sent':'Enviada','done.thanks':'Gràcies, {n}!',
- 'done.pend.test':'<p class="lead"><b>No t\'hem cobrat res i l\'equip encara no l\'ha rebuda.</b> La reserva queda guardada només en aquest navegador, com a «preparada».</p><p class="hint">Els canals de l\'equip (correu i WhatsApp) s\'activaran aviat {P}. Mentrestant, copia o descarrega el resum i guarda\'l; la reserva la podràs tornar a obrir des de «Les meves reserves».</p>',
- 'done.pend.real':'<p class="lead"><b>No t\'hem cobrat res.</b> Fins que no ens l\'enviïs, no la rebrem.</p><p class="hint">Envia-la a {email} o al WhatsApp {wa}.</p>',
- 'done.paidStatus':'Pagada (prova)','done.paid.lead':'<b>Mode de prova: no s\'ha fet cap càrrec.</b> Quan hi hagi pagament real, aquí sortirà el comprovant de Stripe.',
- 'done.paid.hint.test':'Els canals de l\'equip s\'activaran aviat {P}: de moment aquesta prova només queda en aquest navegador. Pots copiar o descarregar el resum.','done.paid.hint.real':'Envia\'ns també el resum perquè l\'equip tingui la teva reserva (a {email}).',
- 'done.sent.lead':'Enviada. Et confirmarem disponibilitat i pagament a <b>{email}</b>.','done.mail':'Enviar per correu','done.wa':'Enviar per WhatsApp','done.copy':'Copiar','done.dl':'Descarregar resum (.txt)','done.del':'Esborra aquesta reserva',
- 'done.tl1.test':'Quan s\'activin els canals, ens envies el resum i et confirmem disponibilitat i pagament','done.tl1.paid':'Revisem la teva reserva','done.tl1.real':'T\'escrivim per confirmar disponibilitat i pagament',
+ 'say.prepared':'Reserva {id} preparada. Ara l\'envies per WhatsApp o per correu.',
+ 
+ 'done.almost':'Gairebé fet','done.done':'Reserva feta','done.sent':'Enviada','done.thanks':'Gràcies, {n}!',
+ 
+ 'done.pend.real':'<p class="lead"><b>No t\'hem cobrat res.</b> L\'equip de Cal Niu no la rebrà fins que l\'enviïs.</p><p class="hint">Envia-la ara per WhatsApp o per correu amb els botons de sota.</p>',
+ 
+ 
+ 'done.sent.lead':'Enviada. Et confirmarem disponibilitat i pagament a <b>{email}</b>.','done.mail':'Envia per correu','done.wa':'Envia per WhatsApp','done.copy':'Copiar','done.dl':'Descarregar resum (.txt)','done.del':'Esborra aquesta reserva',
+ 'done.tl1.real':'T\'escrivim per confirmar disponibilitat i pagament',
  'done.tl2':'Estampem per encàrrec · {p}','done.tl3.pick':'Recollida a Cal Niu','done.tl3.ship':'T\'arriba a {p}','done.msg':'Veure el missatge','done.msgA':'Resum de la reserva',
  'done.saveClose':'Desa-la i tanca','done.sentBtn':'Ja l\'he enviada','done.home':'Tornar a l\'inici','done.sent.say':'Enviada. Et confirmarem disponibilitat i pagament a {email}.',
  'copy.ok':'Resum copiat.','copy.fail':'No s\'ha pogut copiar. Selecciona el text i copia\'l a mà.','dl.ok':'Resum descarregat.',
  'nav.0':'Inici','nav.1':'Peça','nav.2':'Estampat','nav.3':'Color','nav.4':'Talla','nav.5':'Reserva','nav.6':'FAQs','nav.step':'Pas {i}: {n}',
  'step.of5':'Pas {i} de 5','sn.prev':'Anterior: {s}','sn.next':'Següent: {s}','sn.stepN':'pas {i}, {n}',
- 'resum.copy.test':'Revisa-la i afegeix-la a la cistella. Després la reserves: pots triar pagar-la més tard o amb targeta (de moment, tot és de prova). Encara no enviem les reserves a ningú.',
+ 'resum.copy':'Revisa-la i afegeix-la a la cistella. Després la reserves: l\'envies per WhatsApp o per correu i l\'equip de Cal Niu et respon per acordar el pagament i el lliurament.',
  'shared.at':'T\'han compartit aquest disseny. Revisa\'l i afegeix-lo a la cistella.','shared.say':'T\'han compartit aquest disseny.',
  'rack.tap':'Torna a tocar per triar-la','rack.click':'Clica per triar-la','rack.aria':'Branca amb cinc samarretes penjades, totes de màniga curta i a {p}: {names}. Fes servir els botons de sota per triar-ne una.','rack.and':' i ',
  'size.lbl':'Talla {s}','snd.mute':'Silencia el so','snd.muteT':'Silencia','snd.unmute':'Activa el so','snd.hint':'Amb so. Si no el vols, apaga\'l aquí.'
@@ -841,32 +835,32 @@ es:{
  'step3.sr':'Paso 3 de 5: el color','copy.color':'Seis colores sacados de lo que vemos cada día en Cal Niu. Haz girar la camiseta mientras eliges: el estampado cambia de color solo para que siempre se vea bien.','note.mat':'El material','chips.color':'Color',
  'step4.sr':'Paso 4 de 5: la talla','chips.talla':'Talla','guide.open':'Guía de tallas',
  'step5.sr':'Paso 5 de 5: resumen','sum.piece':'Prenda','sum.motif':'Estampado','sum.color':'Color','sum.size':'Talla',
- 'resum.copy':'Revísala y añádela a la cesta. Después la reservas: puedes pagarla más tarde (alguien del equipo de Cal Niu te escribirá) o con tarjeta, de momento solo de prueba.',
- 'resum.copy.test':'Revísala y añádela a la cesta. Después la reservas: puedes elegir pagarla más tarde o con tarjeta (de momento, todo es de prueba). Por ahora, las reservas no le llegan a nadie.',
+ 'resum.copy':'Revísala y añádela a la cesta. Después la reservas: la envías por WhatsApp o por correo y el equipo de Cal Niu te responde para acordar el pago y la entrega.',
+ 
  'note.terms':'Plazos y cómo la preparamos','add.btn':'Añadir a la cesta','cart.openBtn':'Abrir la cesta','share.btn':'Compartir esta camiseta',
  'faq.eyebrow':'Dudas','faq.h':'Preguntas <em>frecuentes</em>',
- 'faq.q1':'¿Cómo funciona la reserva?','faq.a1':'Eliges la prenda, el estampado, el color y la talla, la añades a la cesta y nos dejas tus datos. No se paga nada en este momento. De momento la tienda es una prueba: la reserva solo se guarda en tu navegador.',
- 'faq.q2':'¿Cuándo la recibiré?','faq.a2':'Estampamos por encargo: cuenta con unas 2 o 3 semanas desde que se confirma la reserva. Es un plazo provisional <span class="pd">[pendiente]</span>.',
- 'faq.q3':'¿Cómo pago?','faq.a3':'Puedes reservar y pagar después. Las formas de pago previstas son Bizum, transferencia o efectivo al recoger, pero todavía no están confirmadas <span class="pd">[pendiente]</span>. El pago con tarjeta que ves es simulado y no cobra nada.',
- 'faq.q4':'¿Puedo cambiar la talla?','faq.a4':'Sí, mientras no la hayamos estampado. Una vez estampada, el cambio dependerá de las existencias: <span class="pd">[pendiente]</span>. Si dudas, mira la guía de tallas.',
- 'faq.q5':'¿Puedo devolverla?','faq.a5':'La ley da 14 días naturales para desistir. Como estampamos por encargo, hay que revisar si se aplica la excepción de bienes personalizados (art. 103.c TRLGDCU) <span class="pd">[pendiente de revisión]</span>. Los detalles están en el borrador de condiciones de venta.',
- 'faq.q6':'¿Enviáis a domicilio?','faq.a6':'Tenemos previsto hacer envíos a la Península. Coste: 4,90 €, gratis a partir de 60 € (los dos importes son provisionales). Plazo: <span class="pd">[pendiente]</span>.',
+ 'faq.q1':'¿Cómo funciona la reserva?','faq.a1':'Eliges la prenda, el estampado, el color y la talla, la añades a la cesta y nos dejas tus datos. No se paga nada en línea: nos envías la reserva por WhatsApp o por correo, te respondemos y acordamos el pago y la recogida o el envío.',
+ 'faq.q2':'¿Cuándo la recibiré?','faq.a2':'Estampamos por encargo: cuenta con unas 2 o 3 semanas desde que se confirma la reserva. El día concreto te lo decimos cuando nos escribes.',
+ 'faq.q3':'¿Cómo pago?','faq.a3':'Puedes reservar y pagar después. Las formas de pago (Bizum, transferencia o efectivo al recoger) se acuerdan por WhatsApp o correo una vez confirmada la reserva.',
+ 'faq.q4':'¿Puedo cambiar la talla?','faq.a4':'Sí, mientras no la hayamos estampado. Una vez estampada, vemos qué se puede hacer según las existencias: lo acordamos por WhatsApp o correo. Si dudas, mira la guía de tallas.',
+ 'faq.q5':'¿Puedo devolverla?','faq.a5':'Como estampamos por encargo, las devoluciones y los cambios los miramos caso por caso: escríbenos por WhatsApp o correo y lo acordamos.',
+ 'faq.q6':'¿Enviáis a domicilio?','faq.a6':'Sí, a la Península. Coste: 4,90 €, gratis a partir de 60 €. El plazo de envío lo acordamos por WhatsApp o correo cuando la prenda esté preparada.',
  'faq.q7':'¿Puedo pasar a recogerla?','faq.a7':'Sí, en Cal Niu, en Castellar del Riu. Quedamos el día y la hora que mejor nos vengan.',
- 'faq.q8':'¿A dónde va el dinero?','faq.a8':'A mantener la casa rectoral y las actividades. El reparto exacto todavía no lo tenemos cerrado: <span class="pd">[pendiente]</span>.',
- 'faq.q9':'¿Cómo puedo contactaros?','faq.a9':'WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Correo: <span class="pd">[pendiente]</span>. Por ahora la tienda está en pruebas y las reservas todavía no nos llegan, pero puedes escribirnos para cualquier duda.',
- 'faq.q10':'¿Qué hacéis con mis datos?','faq.a10':'Solo los usamos para gestionar tu reserva. Ahora mismo, con la tienda en pruebas, no salen de tu navegador. <button type="button" class="btn-line" data-legal="privacitat">Lee la política de privacidad</button>',
+ 'faq.q8':'¿A dónde va el dinero?','faq.a8':'A mantener la casa rectoral y las actividades de Cal Niu.',
+ 'faq.q9':'¿Cómo puedo contactaros?','faq.a9':'WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Correo: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. Para cualquier duda, escríbenos.',
+ 'faq.q10':'¿Qué hacéis con mis datos?','faq.a10':'Solo los usamos para gestionar tu reserva. Se quedan en tu navegador hasta que nos envías la reserva por WhatsApp o por correo. <button type="button" class="btn-line" data-legal="privacitat">Lee la política de privacidad</button>',
  'fin.line':'¿Y a ti no te hace falta un poco de campo? <em>Ven a Cal Niu</em>','fin.h.proj':'El proyecto','fin.proj.p':'Una antigua casa rectoral en Castellar del Riu, en el Berguedà: talleres, bioconstrucción, permacultura, voluntariado y cultura.',
- 'fin.h.contact':'Contacto','fin.mail':'Correo: <span class="pd">[pendiente]</span>','fin.h.social':'Redes','fin.h.shop':'La tienda','fin.l.prov':'Material y proveedor','fin.l.terms':'Plazos y entrega','faq.link':'Preguntas frecuentes','fin.h.legal':'Legal',
+ 'fin.h.contact':'Contacto','fin.mail':'Correo: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>','fin.h.social':'Redes','fin.h.shop':'La tienda','fin.l.prov':'Material y proveedor','fin.l.terms':'Plazos y entrega','faq.link':'Preguntas frecuentes','fin.h.legal':'Legal',
  'legal.avis':'Aviso legal','legal.priv':'Privacidad','legal.cond':'Condiciones','legal.cookies':'Cookies',
  'fin.last':'Cal Niu · Una antigua casa rectoral que vuelve a la vida en Castellar del Riu, Berguedà','toTop':'Volver arriba <span aria-hidden="true">↑</span>',
  'at.cart':'Ver la cesta','at.more':'Diseña otra','at.x':'Cerrar el aviso',
  'cart.title':'Tu cesta','cart.close':'Cerrar la cesta','cart.del':'Entrega','cart.delNext':'se elige en el paso siguiente','cart.tot':'Total estimado · impuestos incluidos','cart.go':'Continuar con la reserva','cart.keep':'Seguir diseñando',
  'cart.own':'Esta cesta es solo de esta tienda: la versión sencilla tiene la suya.','cart.help':'¿Tienes dudas? <a href="#preguntes">Preguntas frecuentes</a> · <button type="button" class="lk" data-legal="condicions">Condiciones</button>',
- 'guide.title':'Guía de tallas','guide.x':'Cerrar la guía','guide.cap':'Manga corta · medidas en cm · provisionales, no son de la prenda real <span class="pd">[pendiente]</span>','th.w':'Ancho','th.l':'Largo',
- 'guide.note':'Medidas de la camiseta extendida en plano. Tolerancia: <span class="pd">[pendiente]</span>. Medidas reales de la prenda: <span class="pd">[pendiente]</span>',
+ 'guide.title':'Guía de tallas','guide.x':'Cerrar la guía','guide.cap':'Manga corta · medidas en cm','th.w':'Ancho','th.l':'Largo',
+ 'guide.note':'Medidas de la camiseta extendida en plano (modelo TH Clothes LUANDA). Tolerancia: ±1-2 cm.',
  'guide.how':'<h3>Cómo medir</h3><p>Extiende bien sobre una mesa una camiseta que te quede bien. Mide el ancho de axila a axila y el largo desde el hombro hasta el bajo, y compáralo con la tabla.</p><p><b>¿Entre dos tallas?</b> Elige la más grande si la quieres holgada.</p>',
  'res.fine':'Se guardan únicamente en este navegador. De las reservas enviadas solo conservamos el número, la fecha, el estado y las prendas; ningún dato personal.',
- 'ck.close':'Cerrar la reserva','ck.steps':'Pasos de la reserva','info.draft':'Borrador — pendiente de revisión',
+ 'ck.close':'Cerrar la reserva','ck.steps':'Pasos de la reserva',
  /* JS */
  'del.pickup':'Recogida en Cal Niu, Castellar del Riu','del.pickupShort':'Recogida en Cal Niu','del.ship':'Envío a domicilio','del.area':'Península',
  'slot.0':'Sábado por la mañana','slot.1':'Domingo por la tarde','slot.2':'Lo acordamos por mensaje',
@@ -879,14 +873,14 @@ es:{
  'mdesc.niu':'El logo de Cal Niu, con textura de estampa de madera.','mdesc.fulla':'Una hoja de roble, con textura de estampa.','mdesc.tomaquera':'Una tomatera con estilo de linograbado.','mdesc.eines':'Azada, rastrillo, horca, pala y hoz, en silueta.','mdesc.influencer':'Con letras de sello. Para quien tiene más seguidores en el huerto que en las redes.','mname.faltacamp':'Te falta campo','mdesc.faltacamp':'Con un paisaje de campos y masía, en estilo de linograbado.',
  'v.pen':'De momento solo enviamos a la Península. Elige la recogida o escríbenos.',
  'v.nom':'Nos falta tu nombre.','v.email':'Este correo no parece completo (ejemplo: nombre@dominio.es).','v.tel.ship':'Para el envío necesitamos un teléfono de 9 cifras.','v.tel.canal':'Para responderte por {c} necesitamos un teléfono de 9 cifras.','v.tel.digits':'El teléfono debe tener 9 cifras.','v.adr1':'Nos falta la dirección.','v.cp':'El código postal debe tener 5 cifras.','v.poble':'Nos falta la población.','v.pay':'Elige cómo quieres pagar.','v.ok':'Marca la casilla para continuar.',
- 'st.preparada':'Preparada, sin enviar','st.enviada':'Enviada, pendiente de respuesta','st.pagada-prova':'Pagada (prueba), sin ningún cargo',
+ 'st.preparada':'Preparada, sin enviar','st.enviada':'Enviada, pendiente de respuesta',
  'notice':'Hemos quitado {n} artículos que ya no están disponibles','notice.one':'Hemos quitado {n} artículo que ya no está disponible',
  'a.color':'Color {c}','sum.tbd':'Por elegir','add.first':'Primero elige la talla.','added':'Añadida a la cesta.',
  'desc':'Camiseta de manga corta, estampado {m}, color {c}, {s}','desc.size':'talla {s}','desc.nosize':'talla sin elegir',
  'say.model':'Has elegido: {n}','say.t':'Has elegido: {t}','say.m':'Has elegido el estampado {m}','say.c':'Has elegido el color {c}','say.s':'Has elegido la talla {s}',
  'line.title':'Camiseta {m}','line.full':'Camiseta {m}, {c}, talla {s}','line.meta':'Estampado: {m} · Color: {c}',
  'items':'{n} artículos','items.one':'{n} artículo','cart.sub':'Subtotal ({items})',
- 'cart.why.test':'Es una reserva de prueba: no se cobra nada, ni ahora ni en el último paso.','cart.why.real':'Es una reserva: no se cobra nada en línea hasta que tú lo elijas en el último paso.','cart.why.empty':'Añade al menos una camiseta para poder continuar.',
+ 'cart.why.real':'Es una reserva: no se paga nada en línea. La envías por WhatsApp o por correo.','cart.why.empty':'Añade al menos una camiseta para poder continuar.',
  'cart.mem':'No podemos recordar la cesta en este navegador.','cart.ban':'Tienes la reserva {id} sin enviar','cart.ban.changed':' (con las prendas de antes; la cesta ha cambiado)','cart.ban.open':'Abrirla',
  'cart.empty':'La cesta todavía está vacía.','cart.empty.cta':'Diseña tu camiseta','lbl.size':'Talla',
  'a.sizeOf':'Talla de {n}','a.qtyOf':'Cantidad de {n}: {q}','a.dec':'Quitar una unidad de {n}','a.inc':'Añadir una unidad de {n}','a.rm':'Eliminar {n}','cart.rm':'Eliminar','cart.max':'Máximo {n} por prenda. Si quieres más, escríbenos.',
@@ -901,33 +895,33 @@ es:{
  'cart.emptySay':'La cesta está vacía: añade una camiseta para continuar.',
  'ck.changed':'La cesta ha cambiado en otra pestaña. Revísala antes de continuar.','ck.emptied':'La cesta está vacía: no se puede hacer ninguna reserva.',
  'ck.errs':'Revisa qué falta:','ck.sum':'Ver la reserva · {t}','opt':'(opcional)',
- 'f.nom':'Nombre y apellidos','f.email':'Correo','f.email.h.test':'Cuando la tienda abra, es donde te responderemos.','f.email.h.real':'Aquí recibirás la respuesta del equipo.','f.tel':'Teléfono','f.tel.h':'9 cifras, con o sin +34. Obligatorio si eliges el envío, WhatsApp o teléfono.',
- 'f.canal.test':'¿Cómo prefieres que te contestemos cuando abra la tienda?','f.canal.real':'¿Por dónde prefieres que te respondamos?',
- 'ck.priv.test':'Solo para gestionar la reserva. Se guarda solo en este navegador; puedes borrarla desde «Mis reservas».','ck.priv.real':'Solo para gestionar la reserva; se queda en tu navegador solo hasta que envíes la reserva.',
- 'ck.pick.sub':'Gratis. Quedamos un día que nos venga bien a los dos.','ck.ship.left':'Te faltan {x} para el envío gratis (importe mínimo provisional).','ck.ship.free':'Envío gratis: has llegado a {x}.','ck.how':'¿Cómo quieres recibirla?',
+ 'f.nom':'Nombre y apellidos','f.email':'Correo','f.email.h.real':'Aquí recibirás la respuesta del equipo.','f.tel':'Teléfono','f.tel.h':'9 cifras, con o sin +34. Obligatorio si eliges el envío, WhatsApp o teléfono.',
+ 'f.canal.real':'¿Por dónde prefieres que te respondamos?',
+ 'ck.priv.real':'Solo para gestionar la reserva. Los datos solo llegan al equipo de Cal Niu cuando envías la reserva por WhatsApp o por correo.',
+ 'ck.pick.sub':'Gratis. Quedamos un día que nos venga bien a los dos.','ck.ship.left':'Te faltan {x} para el envío gratis.','ck.ship.free':'Envío gratis: has llegado a {x}.','ck.how':'¿Cómo quieres recibirla?',
  'f.slot':'Franja preferida','f.adr1':'Dirección','f.adr2':'Piso, puerta…','f.cp':'Código postal','f.poble':'Población','f.prov':'Provincia','f.notes':'Notas para el equipo',
  'rv.items':'Tus prendas','a.editItems':'Editar las prendas','edit':'Editar','th.item':'Prenda','th.size':'Talla','th.qty':'Cant.','th.price':'Precio',
  'rv.contact':'Contacto','a.editContact':'Editar el contacto','rv.via':'Te respondemos por: {c}','rv.del':'Entrega','a.editDel':'Editar la entrega','rv.notes':'Notas: {x}','sub':'Subtotal','free':'Gratis','free.l':'gratis','total':'Total',
- 'pay.how':'¿Cómo quieres pagar?','pay.card':'Pagar con tarjeta (prueba, sin cargo)','pay.card.sub':'Con Stripe. De momento, modo de prueba: no se hace ningún cargo.','pay.later':'Reservar y pagar después',
- 'pay.later.sub.test':'Formas previstas, pendientes de confirmar: {list}. De momento no te escribiremos: es una prueba.','pay.later.sub.real':'Te decimos cómo pagar cuando te escribamos: {list}.',
+ 'pay.how':'Pago','pay.later':'Reservar y pagar después',
+ 'pay.later.sub.real':'Las formas de pago ({list}) las acordamos contigo por WhatsApp o correo. No se paga nada en línea.',
  'f.payPref':'Preferencia de pago','pay.nopref':'Sin preferencia',
- 'ok.test.card':'Entiendo que es una prueba: no se hace ningún cargo de verdad y no se envía nada al equipo de Cal Niu.','ok.test.later':'Entiendo que esto es una prueba: no pago nada ahora y la reserva queda guardada solo en este navegador; nadie de Cal Niu la recibirá todavía.',
- 'ok.real.card':'Entiendo que el pago con tarjeta todavía es de prueba (no se cobra nada) y que el equipo de Cal Niu me contactará para confirmar la reserva y acordar la entrega.','ok.real.later':'Entiendo que esto es una reserva: no pago nada ahora y el equipo de Cal Niu me contactará para confirmarla, pagarla y acordar la entrega.',
- 'step.1':'Datos','step.2':'Entrega','step.3':'Revisión','stept.1':'Tus datos','stept.2':'¿Cómo quieres recibirla?','stept.3':'Revísalo y elige cómo pagar',
- 'ck.final.card':'Continuar al pago de prueba','ck.final.later':'Preparar la reserva','ck.final.later.test':'Guardar la reserva','ck.stepOf':'Paso {n} de 3 · {s}','back':'Atrás','ck.toReview':'Volver a la revisión','cont':'Continuar',
+ 
+ 'ok.real.later':'Entiendo que esto es una reserva: no pago nada ahora y el equipo de Cal Niu me contactará para confirmarla, pagarla y acordar la entrega.',
+ 'step.1':'Datos','step.2':'Entrega','step.3':'Revisión','stept.1':'Tus datos','stept.2':'¿Cómo quieres recibirla?','stept.3':'Revísalo y envía la reserva',
+ 'ck.final.later':'Preparar la reserva','ck.stepOf':'Paso {n} de 3 · {s}','back':'Atrás','ck.toReview':'Volver a la revisión','cont':'Continuar',
  'ck.exitQ':'¿Quieres salir? Guardaremos lo que has escrito.','ck.stay':'Seguir aquí','ck.leave':'Salir',
- 'say.ship':'Envío: {d}. Total: {t}.','say.pick':'Recogida en Cal Niu: gratis. Total: {t}.','say.card':'Pago con tarjeta, modo de prueba.','say.later':'Reserva y paga después.',
+ 'say.ship':'Envío: {d}. Total: {t}.','say.pick':'Recogida en Cal Niu: gratis. Total: {t}.','say.later':'Reserva y paga después.',
  'ck.delQ':'Borraremos esta reserva de este navegador, con los datos personales. ¿Seguro?','ck.deleted':'Reserva borrada.',
  'ck.replaceQ':'Ya tienes la reserva {id} sin enviar. Si continúas, la sustituiremos por esta.','cancel':'Cancelar','ck.replace':'Sustituirla',
- 'say.paid':'Pagada (prueba). Reserva {id}. No se ha hecho ningún cargo.','say.prepared':'Reserva {id} preparada. De momento solo se guarda en este navegador.',
- 'pay.eyebrow':'Pago','pay.title':'Pago con tarjeta','pay.badge':'Modo de prueba: no se hace ningún cargo.','pay.note':'Aquí es donde Stripe mostraría su formulario de tarjeta. Esta pantalla es una simulación: no hay ningún campo de tarjeta y no se envía nada a ningún sitio.','pay.back':'Volver atrás','pay.sim':'Simular el pago','pay.say':'Pantalla de pago de prueba. No se hace ningún cargo.',
- 'done.almost':'Casi listo','done.testDone':'Prueba hecha','done.done':'Reserva hecha','done.sent':'Enviada','done.thanks':'¡Gracias, {n}!',
- 'done.pend.test':'<p class="lead"><b>No te hemos cobrado nada y el equipo todavía no la ha recibido.</b> La reserva queda guardada solo en este navegador, como «preparada».</p><p class="hint">Los canales del equipo (correo y WhatsApp) se activarán pronto {P}. Mientras tanto, copia o descarga el resumen y guárdalo; podrás volver a abrir la reserva desde «Mis reservas».</p>',
- 'done.pend.real':'<p class="lead"><b>No te hemos cobrado nada.</b> No nos llegará hasta que nos la envíes.</p><p class="hint">Envíala a {email} o al WhatsApp {wa}.</p>',
- 'done.paidStatus':'Pagada (prueba)','done.paid.lead':'<b>Modo de prueba: no se ha hecho ningún cargo.</b> Cuando haya pago real, aquí saldrá el comprobante de Stripe.',
- 'done.paid.hint.test':'Los canales del equipo se activarán pronto {P}: de momento esta prueba solo queda en este navegador. Puedes copiar o descargar el resumen.','done.paid.hint.real':'Envíanos también el resumen para que el equipo tenga tu reserva (a {email}).',
+ 'say.prepared':'Reserva {id} preparada. Ahora la envías por WhatsApp o por correo.',
+ 
+ 'done.almost':'Casi listo','done.done':'Reserva hecha','done.sent':'Enviada','done.thanks':'¡Gracias, {n}!',
+ 
+ 'done.pend.real':'<p class="lead"><b>No te hemos cobrado nada.</b> El equipo de Cal Niu no la recibirá hasta que la envíes.</p><p class="hint">Envíala ahora por WhatsApp o por correo con los botones de abajo.</p>',
+ 
+ 
  'done.sent.lead':'Enviada. Te confirmaremos disponibilidad y pago en <b>{email}</b>.','done.mail':'Enviar por correo','done.wa':'Enviar por WhatsApp','done.copy':'Copiar','done.dl':'Descargar resumen (.txt)','done.del':'Borrar esta reserva',
- 'done.tl1.test':'Cuando se activen los canales, nos envías el resumen y te confirmamos disponibilidad y pago','done.tl1.paid':'Revisamos tu reserva','done.tl1.real':'Te escribimos para confirmar disponibilidad y pago',
+ 'done.tl1.real':'Te escribimos para confirmar disponibilidad y pago',
  'done.tl2':'Estampamos por encargo · {p}','done.tl3.pick':'Recogida en Cal Niu','done.tl3.ship':'Te llega a {p}','done.msg':'Ver el mensaje (en catalán, para el equipo)','done.msgA':'Resumen de la reserva',
  'done.saveClose':'Guardar y cerrar','done.sentBtn':'Ya la he enviado','done.home':'Volver al inicio','done.sent.say':'Enviada. Te confirmaremos disponibilidad y pago en {email}.',
  'copy.ok':'Resumen copiado.','copy.fail':'No se ha podido copiar. Selecciona el texto y cópialo a mano.','dl.ok':'Resumen descargado.',
@@ -954,32 +948,32 @@ en:{
  'step3.sr':'Step 3 of 5: the colour','copy.color':'Six colours taken from what we see every day at Cal Niu. Spin the T-shirt while you choose: the print changes colour by itself so it always stands out.','note.mat':'The fabric','chips.color':'Colour',
  'step4.sr':'Step 4 of 5: the size','chips.talla':'Size','guide.open':'Size guide',
  'step5.sr':'Step 5 of 5: summary','sum.piece':'Item','sum.motif':'Print','sum.color':'Colour','sum.size':'Size',
- 'resum.copy':'Check it and add it to your basket. Then reserve it: you can pay later (someone from the Cal Niu team will get in touch) or by card, which is only a test for now.',
- 'resum.copy.test':'Check it and add it to your basket. Then reserve it: you can choose to pay later or by card, but for now it’s all a test: nothing is charged and nothing reaches the Cal Niu team.',
+ 'resum.copy':'Check it and add it to your basket. Then reserve it: you send it by WhatsApp or by email and the Cal Niu team replies to agree payment and delivery.',
+ 
  'note.terms':'Timing and how we make it','add.btn':'Add to basket','cart.openBtn':'Open basket','share.btn':'Share this T-shirt',
  'faq.eyebrow':'Questions','faq.h':'Frequently asked <em>questions</em>',
- 'faq.q1':'How does reserving work?','faq.a1':'You choose the item, print, colour and size, add it to your basket and leave us your details. You don’t pay anything at this point. For now the shop is a test: the reservation is only saved in your browser.',
- 'faq.q2':'When will I get it?','faq.a2':'We print to order, so allow 2–3 weeks from when your reservation is confirmed. This timeframe is provisional <span class="pd">[pending]</span>.',
- 'faq.q3':'How do I pay?','faq.a3':'You can reserve now and pay later. The payment methods we’re planning are Bizum, bank transfer or cash on collection, but they aren’t confirmed yet <span class="pd">[pending]</span>. The card payment you see is simulated and doesn’t charge anything.',
- 'faq.q4':'Can I change the size?','faq.a4':'Yes, before the order is printed. After that, it depends on stock: <span class="pd">[pending]</span>. If you’re not sure, check the size guide.',
- 'faq.q5':'Can I return it?','faq.a5':'By law you normally have 14 days to change your mind and cancel (the right of withdrawal). Because we print to order, we still need to check whether the exception for personalised goods applies (art. 103.c TRLGDCU, Spanish consumer law) <span class="pd">[pending review]</span>. Details are in the draft terms of sale.',
- 'faq.q6':'Do you deliver?','faq.a6':'We plan to deliver within mainland Spain. Cost: €4.90, free from €60 (both amounts are provisional). Timing: <span class="pd">[pending]</span>.',
+ 'faq.q1':'How does reserving work?','faq.a1':'You choose the item, print, colour and size, add it to your basket and leave us your details. Nothing is paid online: you send us the reservation by WhatsApp or by email, we reply and agree the payment and the pick-up or delivery.',
+ 'faq.q2':'When will I get it?','faq.a2':'We print to order, so allow 2–3 weeks from when your reservation is confirmed. We’ll give you the exact day when you write to us.',
+ 'faq.q3':'How do I pay?','faq.a3':'You can reserve now and pay later. The payment methods (Bizum, bank transfer or cash on collection) are agreed by WhatsApp or email once the reservation is confirmed.',
+ 'faq.q4':'Can I change the size?','faq.a4':'Yes, before the order is printed. After that, we’ll see what can be done depending on stock: we agree it by WhatsApp or email. If you’re not sure, check the size guide.',
+ 'faq.q5':'Can I return it?','faq.a5':'Since we print to order, returns and exchanges are handled case by case: message us by WhatsApp or email and we’ll agree it.',
+ 'faq.q6':'Do you deliver?','faq.a6':'Yes, within mainland Spain. Cost: €4.90, free from €60. We agree the delivery time by WhatsApp or email once the T-shirt is ready.',
  'faq.q7':'Can I pick it up?','faq.a7':'Yes, at Cal Niu, in Castellar del Riu. We’ll arrange a day and time that suits us both.',
- 'faq.q8':'Where does the money go?','faq.a8':'Towards looking after the rectory and the activities. We haven’t settled the exact split yet: <span class="pd">[pending]</span>.',
- 'faq.q9':'How can I contact you?','faq.a9':'WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Email: <span class="pd">[pending]</span>. The shop is still a test, so reservations don’t reach us on their own, but you can message us with any questions.',
- 'faq.q10':'What do you do with my data?','faq.a10':'We only use it to handle your reservation. Right now, while the shop is a test, it never leaves your browser. <button type="button" class="btn-line" data-legal="privacitat">Read the privacy policy</button>',
+ 'faq.q8':'Where does the money go?','faq.a8':'Towards looking after the rectory and the activities of Cal Niu.',
+ 'faq.q9':'How can I contact you?','faq.a9':'WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Email: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. Message us with any questions.',
+ 'faq.q10':'What do you do with my data?','faq.a10':'We only use it to handle your reservation. It stays in your browser until you send us the reservation by WhatsApp or by email. <button type="button" class="btn-line" data-legal="privacitat">Read the privacy policy</button>',
  'fin.line':'Fancy some countryside? <em>Come to Cal Niu</em>','fin.h.proj':'The project','fin.proj.p':'An old rectory in Castellar del Riu, in the Berguedà: workshops, natural building, permaculture, volunteering and culture.',
- 'fin.h.contact':'Contact','fin.mail':'Email: <span class="pd">[pending]</span>','fin.h.social':'Social media','fin.h.shop':'The shop','fin.l.prov':'Fabric and supplier','fin.l.terms':'Timing and delivery','faq.link':'FAQs','fin.h.legal':'Legal',
+ 'fin.h.contact':'Contact','fin.mail':'Email: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>','fin.h.social':'Social media','fin.h.shop':'The shop','fin.l.prov':'Fabric and supplier','fin.l.terms':'Timing and delivery','faq.link':'FAQs','fin.h.legal':'Legal',
  'legal.avis':'Legal notice','legal.priv':'Privacy','legal.cond':'Terms','legal.cookies':'Cookies',
  'fin.last':'Cal Niu · An old rectory coming back to life in Castellar del Riu, Berguedà','toTop':'Back to top <span aria-hidden="true">↑</span>',
  'at.cart':'View basket','at.more':'Design another','at.x':'Close notice',
  'cart.title':'Your basket','cart.close':'Close basket','cart.del':'Delivery','cart.delNext':'chosen in the next step','cart.tot':'Estimated total · taxes included','cart.go':'Continue to reservation','cart.keep':'Keep designing',
  'cart.own':'This basket is only for this version of the shop; the simple version keeps a separate one.','cart.help':'Any questions? <a href="#preguntes">FAQs</a> · <button type="button" class="lk" data-legal="condicions">Terms</button>',
- 'guide.title':'Size guide','guide.x':'Close size guide','guide.cap':'Short sleeve · measurements in cm · provisional, not yet taken from the actual garment <span class="pd">[pending]</span>','th.w':'Width','th.l':'Length',
- 'guide.note':'Measured with the T-shirt laid flat. Tolerance: <span class="pd">[pending]</span>. Real garment measurements: <span class="pd">[pending]</span>',
+ 'guide.title':'Size guide','guide.x':'Close size guide','guide.cap':'Short sleeve · measurements in cm','th.w':'Width','th.l':'Length',
+ 'guide.note':'Measured with the T-shirt laid flat (TH Clothes LUANDA model). Tolerance: ±1-2 cm.',
  'guide.how':'<h3>How to measure</h3><p>Lay a T-shirt that fits you well flat on a table. Measure the width from armpit to armpit and the length from the shoulder to the hem, then compare with the table.</p><p><b>Between two sizes?</b> Go for the bigger one if you like it loose.</p>',
  'res.fine':'They’re kept only in this browser. For reservations you’ve sent, we keep just the number, date, status and items, with no personal details.',
- 'ck.close':'Close reservation','ck.steps':'Reservation steps','info.draft':'Draft — pending review',
+ 'ck.close':'Close reservation','ck.steps':'Reservation steps',
  /* JS */
  'del.pickup':'Collection at Cal Niu, Castellar del Riu','del.pickupShort':'Collection at Cal Niu','del.ship':'Home delivery','del.area':'mainland Spain',
  'slot.0':'Saturday morning','slot.1':'Sunday afternoon','slot.2':'We’ll arrange it by message',
@@ -992,14 +986,14 @@ en:{
  'mdesc.niu':'The Cal Niu logo, with a woodblock print texture.','mdesc.fulla':'An oak leaf, with a block-print texture.','mdesc.tomaquera':'A tomato plant in a linocut style.','mdesc.eines':'Hoe, rake, fork, spade and sickle, in silhouette.','mdesc.influencer':'In rubber-stamp lettering. For anyone with more followers in the veg patch than online.','mname.faltacamp':'You need more countryside','mdesc.faltacamp':'With a landscape of fields and a farmhouse, in linocut style.',
  'v.pen':'For now we only deliver within mainland Spain. Choose collection or message us.',
  'v.nom':'We need your name.','v.email':'This email doesn’t look complete (example: name@domain.com).','v.tel.ship':'For delivery we need a 9-digit Spanish phone number.','v.tel.canal':'To reply by {c} we need a 9-digit Spanish phone number.','v.tel.digits':'The phone number needs 9 digits (Spanish number).','v.adr1':'We need your address.','v.cp':'The postcode needs 5 digits.','v.poble':'We need your town.','v.pay':'Choose how you’d like to pay.','v.ok':'Tick the box to continue.',
- 'st.preparada':'Ready, not sent','st.enviada':'Sent, awaiting reply','st.pagada-prova':'Paid (test), nothing charged',
+ 'st.preparada':'Ready, not sent','st.enviada':'Sent, awaiting reply',
  'notice':'We removed {n} items that are no longer available','notice.one':'We removed {n} item that is no longer available',
  'a.color':'Colour {c}','sum.tbd':'Not chosen yet','add.first':'Choose a size first.','added':'Added to your basket.',
  'desc':'Short-sleeved T-shirt, {m} print, {c}, {s}','desc.size':'size {s}','desc.nosize':'size not chosen',
  'say.model':'You chose: {n}','say.t':'You chose the {t}','say.m':'You chose the {m} print','say.c':'You chose {c}','say.s':'You chose size {s}',
  'line.title':'T-shirt: {m}','line.full':'T-shirt: {m}, {c}, size {s}','line.meta':'Print: {m} · Colour: {c}',
  'items':'{n} items','items.one':'{n} item','cart.sub':'Subtotal ({items})',
- 'cart.why.test':'This is a test reservation: nothing is charged, now or at the last step.','cart.why.real':'This is a reservation: nothing is charged online unless you choose to at the last step.','cart.why.empty':'Add at least one T-shirt to continue.',
+ 'cart.why.real':'This is a reservation: nothing is paid online. You send it by WhatsApp or by email.','cart.why.empty':'Add at least one T-shirt to continue.',
  'cart.mem':'We can’t remember your basket in this browser.','cart.ban':'You have reservation {id}, not sent yet','cart.ban.changed':' (with the earlier items; your basket has changed)','cart.ban.open':'Open it',
  'cart.empty':'Your basket is empty.','cart.empty.cta':'Design your T-shirt','lbl.size':'Size',
  'a.sizeOf':'Size of {n}','a.qtyOf':'Quantity of {n}: {q}','a.dec':'Remove one {n}','a.inc':'Add one more {n}','a.rm':'Remove {n}','cart.rm':'Remove','cart.max':'Maximum {n} per item. If you want more, message us.',
@@ -1014,33 +1008,33 @@ en:{
  'cart.emptySay':'Your basket is empty: add a T-shirt to continue.',
  'ck.changed':'Your basket changed in another tab. Please check it before you continue.','ck.emptied':'Your basket is empty, so there’s nothing to reserve.',
  'ck.errs':'Please check what’s missing:','ck.sum':'See your reservation · {t}','opt':'(optional)',
- 'f.nom':'Full name','f.email':'Email','f.email.h.test':'When the shop opens, this is where we’ll reply.','f.email.h.real':'This is where the team will reply.','f.tel':'Phone','f.tel.h':'Spanish number, 9 digits, with or without +34. Required if you choose delivery, WhatsApp or phone.',
- 'f.canal.test':'How would you like us to reply?','f.canal.real':'How would you like us to reply?',
- 'ck.priv.test':'Only used to handle the reservation. It’s saved in this browser only; you can delete it from “My reservations”.','ck.priv.real':'Only used to handle the reservation; it stays in your browser until you send the reservation.',
- 'ck.pick.sub':'Free. We’ll agree a day that suits us both.','ck.ship.left':'Add {x} more for free delivery (provisional threshold).','ck.ship.free':'Free delivery: you’ve reached {x}.','ck.how':'How would you like to get it?',
+ 'f.nom':'Full name','f.email':'Email','f.email.h.real':'This is where the team will reply.','f.tel':'Phone','f.tel.h':'Spanish number, 9 digits, with or without +34. Required if you choose delivery, WhatsApp or phone.',
+ 'f.canal.real':'How would you like us to reply?',
+ 'ck.priv.real':'Only used to handle the reservation. The data only reaches the Cal Niu team when you send the reservation by WhatsApp or by email.',
+ 'ck.pick.sub':'Free. We’ll agree a day that suits us both.','ck.ship.left':'Add {x} more for free delivery.','ck.ship.free':'Free delivery: you’ve reached {x}.','ck.how':'How would you like to get it?',
  'f.slot':'Preferred time','f.adr1':'Address','f.adr2':'Flat, floor, door…','f.cp':'Postcode','f.poble':'Town','f.prov':'Province','f.notes':'Notes for the team',
  'rv.items':'Your items','a.editItems':'Edit items','edit':'Edit','th.item':'Item','th.size':'Size','th.qty':'Qty','th.price':'Price',
  'rv.contact':'Contact','a.editContact':'Edit contact details','rv.via':'We’ll reply by: {c}','rv.del':'Delivery','a.editDel':'Edit delivery','rv.notes':'Notes: {x}','sub':'Subtotal','free':'Free','free.l':'free','total':'Total',
- 'pay.how':'How would you like to pay?','pay.card':'Pay by card (test, nothing charged)','pay.card.sub':'With Stripe. For now it’s in test mode: nothing is charged.','pay.later':'Reserve now, pay later',
- 'pay.later.sub.test':'Planned methods, not confirmed yet: {list}. We won’t contact you for now: it’s a test.','pay.later.sub.real':'We’ll tell you how to pay when we get in touch: {list}.',
+ 'pay.how':'Payment','pay.later':'Reserve now, pay later',
+ 'pay.later.sub.real':'We agree the payment method ({list}) with you by WhatsApp or email. Nothing is paid online.',
  'f.payPref':'Payment preference','pay.nopref':'No preference',
- 'ok.test.card':'I understand this is a test: nothing is really charged and nothing is sent to the Cal Niu team.','ok.test.later':'I understand this is a test: I don’t pay anything now and the reservation is saved only in this browser; nobody at Cal Niu will receive it yet.',
- 'ok.real.card':'I understand that card payment is still in test mode, so nothing is charged, and that the Cal Niu team will contact me to confirm the reservation and arrange delivery.','ok.real.later':'I understand this is a reservation: I don’t pay anything now and the Cal Niu team will contact me to confirm it, take payment and arrange delivery.',
- 'step.1':'Details','step.2':'Delivery','step.3':'Review','stept.1':'Your details','stept.2':'How will you get it?','stept.3':'Check it and choose how to pay',
- 'ck.final.card':'Continue to test payment','ck.final.later':'Prepare reservation','ck.final.later.test':'Save reservation','ck.stepOf':'Step {n} of 3 · {s}','back':'Back','ck.toReview':'Back to review','cont':'Continue',
+ 
+ 'ok.real.later':'I understand this is a reservation: I don’t pay anything now and the Cal Niu team will contact me to confirm it, take payment and arrange delivery.',
+ 'step.1':'Details','step.2':'Delivery','step.3':'Review','stept.1':'Your details','stept.2':'How will you get it?','stept.3':'Check it and send the reservation',
+ 'ck.final.later':'Prepare reservation','ck.stepOf':'Step {n} of 3 · {s}','back':'Back','ck.toReview':'Back to review','cont':'Continue',
  'ck.exitQ':'Leave now? We’ll keep what you’ve typed.','ck.stay':'Stay here','ck.leave':'Leave',
- 'say.ship':'Delivery: {d}. Total: {t}.','say.pick':'Collection at Cal Niu: free. Total: {t}.','say.card':'Card payment, test mode.','say.later':'Reserve now, pay later.',
+ 'say.ship':'Delivery: {d}. Total: {t}.','say.pick':'Collection at Cal Niu: free. Total: {t}.','say.later':'Reserve now, pay later.',
  'ck.delQ':'We’ll delete this reservation from this browser, including your personal details. Are you sure?','ck.deleted':'Reservation deleted.',
  'ck.replaceQ':'You already have reservation {id}, not sent yet. If you continue, we’ll replace it with this one.','cancel':'Cancel','ck.replace':'Replace it',
- 'say.paid':'Paid (test). Reservation {id}. Nothing has been charged.','say.prepared':'Reservation {id} is ready. For now it’s only saved in this browser.',
- 'pay.eyebrow':'Payment','pay.title':'Card payment','pay.badge':'Test mode: nothing is charged.','pay.note':'This is where Stripe would show its card form. This screen is a simulation: there are no card fields and nothing is sent anywhere.','pay.back':'Go back','pay.sim':'Simulate payment','pay.say':'Test payment screen. Nothing is charged.',
- 'done.almost':'Nearly done','done.testDone':'Test complete','done.done':'Reservation made','done.sent':'Sent','done.thanks':'Thank you, {n}!',
- 'done.pend.test':'<p class="lead"><b>We haven’t charged you anything and the team hasn’t received it yet.</b> The reservation is saved only in this browser, as “ready”.</p><p class="hint">Soon you’ll be able to send reservations to the team by email or WhatsApp {P}. In the meantime, copy or download the summary and keep it; you can reopen the reservation from “My reservations”.</p>',
- 'done.pend.real':'<p class="lead"><b>We haven’t charged you anything.</b> We won’t receive it until you send it to us.</p><p class="hint">Send it to {email} or to WhatsApp {wa}.</p>',
- 'done.paidStatus':'Paid (test)','done.paid.lead':'<b>Test mode: nothing has been charged.</b> Once real payments are on, the Stripe receipt will appear here.',
- 'done.paid.hint.test':'Soon you’ll be able to send reservations to the team by email or WhatsApp {P}. For now this test stays only in this browser. You can copy or download the summary.','done.paid.hint.real':'Please send us the summary too, so the team has your reservation (to {email}).',
+ 'say.prepared':'Reservation {id} ready. Now send it by WhatsApp or by email.',
+ 
+ 'done.almost':'Nearly done','done.done':'Reservation made','done.sent':'Sent','done.thanks':'Thank you, {n}!',
+ 
+ 'done.pend.real':'<p class="lead"><b>We haven’t charged you anything.</b> The Cal Niu team won’t receive it until you send it.</p><p class="hint">Send it now by WhatsApp or by email with the buttons below.</p>',
+ 
+ 
  'done.sent.lead':'Sent. We’ll confirm availability and payment at <b>{email}</b>.','done.mail':'Send by email','done.wa':'Send by WhatsApp','done.copy':'Copy','done.dl':'Download summary (.txt)','done.del':'Delete this reservation',
- 'done.tl1.test':'Once the channels are on, you send us the summary and we confirm availability and payment','done.tl1.paid':'We review your reservation','done.tl1.real':'We get in touch to confirm availability and payment',
+ 'done.tl1.real':'We get in touch to confirm availability and payment',
  'done.tl2':'We print to order · {p}','done.tl3.pick':'Collection at Cal Niu','done.tl3.ship':'Delivered to {p}','done.msg':'See the message (in Catalan, for the team)','done.msgA':'Reservation summary',
  'done.saveClose':'Save and close','done.sentBtn':'I’ve sent it','done.home':'Back to the start','done.sent.say':'Sent. We’ll confirm availability and payment at {email}.',
  'copy.ok':'Summary copied.','copy.fail':'Couldn’t copy it. Select the text and copy it by hand.','dl.ok':'Summary downloaded.',
@@ -1290,7 +1284,7 @@ check();
     </dl>
     <div class="dock">
     <div class="copy">
-      <p id="resumCopy" data-i18n="resum.copy">Revisa-la i afegeix-la a la cistella. Després la reserves: pots pagar-la més tard (algú de l'equip de Cal Niu t'escriurà) o amb targeta, de moment només de prova.</p>
+      <p id="resumCopy" data-i18n="resum.copy">Revisa-la i afegeix-la a la cistella. Després la reserves: l'envies per WhatsApp o per correu i l'equip de Cal Niu et respon per acordar el pagament i el lliurament.</p>
       <p class="nx"><button type="button" class="note-lk info-lk" data-info="terminis"><span data-i18n="note.terms">Terminis i com la preparem</span></button></p>
     </div>
     <div class="chips res">
@@ -1307,16 +1301,16 @@ check();
     <span class="eyebrow" data-i18n="faq.eyebrow">Dubtes</span>
     <h2 id="h-preguntes" tabindex="-1" data-i18n-html="faq.h">Preguntes <em>freqüents</em></h2>
     <div class="faq">
-      <details><summary data-i18n="faq.q1">Com funciona la reserva?</summary><div><p data-i18n-html="faq.a1">Tries la peça, l'estampat, el color i la talla, l'afegeixes a la cistella i ens deixes les teves dades. No es paga res en aquest moment. De moment la botiga és una prova: la reserva només es guarda al teu navegador.</p></div></details>
-      <details><summary data-i18n="faq.q2">Quan la rebré?</summary><div><p data-i18n-html="faq.a2">Estampem per encàrrec: calcula unes 2–3 setmanes des que es confirma la reserva. És un termini provisional <span class="pd">[pendent]</span>.</p></div></details>
-      <details><summary data-i18n="faq.q3">Com pago?</summary><div><p data-i18n-html="faq.a3">Pots reservar i pagar després. Les formes de pagament previstes són Bizum, transferència o efectiu en recollir, però encara no estan confirmades <span class="pd">[pendent]</span>. El pagament amb targeta que veus és simulat i no cobra res.</p></div></details>
-      <details><summary data-i18n="faq.q4">Puc canviar la talla?</summary><div><p data-i18n-html="faq.a4">Sí, abans que l'encàrrec s'estampi. Un cop feta, el canvi dependrà de l'estoc: <span class="pd">[pendent]</span>. Si dubtes, mira la guia de talles.</p></div></details>
-      <details><summary data-i18n="faq.q5">Puc tornar-la? Hi ha devolucions?</summary><div><p data-i18n-html="faq.a5">La llei dona 14 dies naturals per desistir. Com que estampem per encàrrec, cal revisar si s'hi aplica l'excepció de béns personalitzats (art. 103.c TRLGDCU) <span class="pd">[pendent de revisió]</span>. Els detalls són a l'esborrany de condicions de venda.</p></div></details>
-      <details><summary data-i18n="faq.q6">Envieu a casa?</summary><div><p data-i18n-html="faq.a6">Està previst enviar a la península. Cost: 4,90 €, gratuït a partir de 60 € (tots dos imports són provisionals). Termini: <span class="pd">[pendent]</span>.</p></div></details>
+      <details><summary data-i18n="faq.q1">Com funciona la reserva?</summary><div><p data-i18n-html="faq.a1">Tries la peça, l'estampat, el color i la talla, l'afegeixes a la cistella i ens deixes les teves dades. No es paga res en línia: ens envies la reserva per WhatsApp o per correu, et responem i acordem el pagament i la recollida o l'enviament.</p></div></details>
+      <details><summary data-i18n="faq.q2">Quan la rebré?</summary><div><p data-i18n-html="faq.a2">Estampem per encàrrec: calcula unes 2–3 setmanes des que es confirma la reserva. El dia concret t'ho diem quan ens escrius.</p></div></details>
+      <details><summary data-i18n="faq.q3">Com pago?</summary><div><p data-i18n-html="faq.a3">Pots reservar i pagar després. Les formes de pagament (Bizum, transferència o efectiu en recollir) s'acorden per WhatsApp o correu un cop confirmada la reserva.</p></div></details>
+      <details><summary data-i18n="faq.q4">Puc canviar la talla?</summary><div><p data-i18n-html="faq.a4">Sí, abans que l'encàrrec s'estampi. Un cop feta, mirem què es pot fer segons l'estoc: ho acordem per WhatsApp o correu. Si dubtes, mira la guia de talles.</p></div></details>
+      <details><summary data-i18n="faq.q5">Puc tornar-la? Hi ha devolucions?</summary><div><p data-i18n-html="faq.a5">Com que estampem per encàrrec, les devolucions i els canvis els mirem cas per cas: escriu-nos per WhatsApp o correu i ho acordem.</p></div></details>
+      <details><summary data-i18n="faq.q6">Envieu a casa?</summary><div><p data-i18n-html="faq.a6">Sí, a la península. Cost: 4,90 €, gratuït a partir de 60 €. El termini d'enviament l'acordem per WhatsApp o correu quan la peça estigui preparada.</p></div></details>
       <details><summary data-i18n="faq.q7">Puc passar-la a buscar?</summary><div><p data-i18n-html="faq.a7">Sí, a Cal Niu, a Castellar del Riu. Quedem el dia i l'hora que ens vagin bé.</p></div></details>
-      <details><summary data-i18n="faq.q8">On van els diners?</summary><div><p data-i18n-html="faq.a8">A mantenir la rectoria i les activitats. El repartiment exacte encara no el tenim tancat: <span class="pd">[pendent]</span>.</p></div></details>
-      <details><summary data-i18n="faq.q9">Com us puc contactar?</summary><div><p data-i18n-html="faq.a9">WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Correu: <span class="pd">[pendent]</span>. Ara per ara la botiga és en proves: les reserves no ens arriben soles, però per qualsevol dubte ens pots escriure.</p></div></details>
-      <details><summary data-i18n="faq.q10">Què feu amb les meves dades?</summary><div><p data-i18n-html="faq.a10">Només les fem servir per gestionar la teva reserva. Ara mateix, a la botiga en proves, no surten del teu navegador. <button type="button" class="btn-line" data-legal="privacitat">Llegeix la privacitat</button></p></div></details>
+      <details><summary data-i18n="faq.q8">On van els diners?</summary><div><p data-i18n-html="faq.a8">A mantenir la rectoria i les activitats de Cal Niu.</p></div></details>
+      <details><summary data-i18n="faq.q9">Com us puc contactar?</summary><div><p data-i18n-html="faq.a9">WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a> · Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a> · Correu: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. Per a qualsevol dubte, escriu-nos.</p></div></details>
+      <details><summary data-i18n="faq.q10">Què feu amb les meves dades?</summary><div><p data-i18n-html="faq.a10">Només les fem servir per gestionar la teva reserva. Es queden al teu navegador fins que ens envies la reserva per WhatsApp o per correu. <button type="button" class="btn-line" data-legal="privacitat">Llegeix la privacitat</button></p></div></details>
     </div>
   </div></section>
 </div>
@@ -1329,7 +1323,7 @@ check();
   </div>
   <div class="fin-cols">
     <div><h3 data-i18n="fin.h.proj">El projecte</h3><p data-i18n="fin.proj.p">Una antiga rectoria a Castellar del Riu, al Berguedà: tallers, bioconstrucció, permacultura, voluntariat i cultura.</p><p><a href="https://calniu.com">calniu.com</a></p></div>
-    <div><h3 data-i18n="fin.h.contact">Contacte</h3><p>WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a></p><p data-i18n-html="fin.mail">Correu: <span class="pd">[pendent]</span></p><h3 style="margin-top:16px" data-i18n="fin.h.social">Xarxes</h3><p>Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a></p></div>
+    <div><h3 data-i18n="fin.h.contact">Contacte</h3><p>WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a></p><p data-i18n-html="fin.mail">Correu: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></p><h3 style="margin-top:16px" data-i18n="fin.h.social">Xarxes</h3><p>Instagram: <a href="https://instagram.com/som.calniu" target="_blank" rel="noopener">@som.calniu</a></p></div>
     <div><h3 data-i18n="fin.h.shop">La botiga</h3><ul><li><button type="button" class="lk" data-info="proveidor" data-i18n="fin.l.prov">Material i proveïdor</button></li><li><button type="button" class="lk" data-info="terminis" data-i18n="fin.l.terms">Terminis i lliurament</button></li><li><a href="#preguntes" data-i18n="faq.link">Preguntes freqüents</a></li><li><button type="button" class="btn-line resLink" hidden>Les meves reserves</button></li></ul></div>
     <div><h3 data-i18n="fin.h.legal">Legal</h3><ul><li><button type="button" class="lk" data-legal="avis" data-i18n="legal.avis">Avís legal</button></li><li><button type="button" class="lk" data-legal="privacitat" data-i18n="legal.priv">Privacitat</button></li><li><button type="button" class="lk" data-legal="condicions" data-i18n="legal.cond">Condicions</button></li><li><button type="button" class="lk" data-legal="cookies" data-i18n="legal.cookies">Cookies</button></li></ul></div>
   </div>
@@ -1362,11 +1356,11 @@ check();
   <div class="dlg">
     <div class="rh"><h2 id="gt" data-i18n="guide.title">Guia de talles</h2><div class="hx"><div class="lng lng-in" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria"><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button><span aria-hidden="true">·</span><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div><button class="x" id="guideX" type="button" aria-label="Tanca la guia" data-i18n-attr="aria-label:guide.x">&times;</button></div></div>
     <table class="meas">
-      <caption data-i18n-html="guide.cap">Màniga curta · mesures en cm · provisionals, no són de la peça real <span class="pd">[pendent]</span></caption>
+      <caption data-i18n-html="guide.cap">Màniga curta · mesures en cm</caption>
       <thead><tr><th scope="col" data-i18n="th.size">Talla</th><th scope="col" data-i18n="th.w">Amplada</th><th scope="col" data-i18n="th.l">Llargada</th></tr></thead>
       <tbody id="meas"></tbody>
     </table>
-    <p class="meas-note" data-i18n-html="guide.note">Mesures de la samarreta posada en pla. Tolerància: <span class="pd">[pendent]</span>. Mesures reals de la peça: <span class="pd">[pendent]</span></p>
+    <p class="meas-note" data-i18n-html="guide.note">Mesures de la samarreta posada en pla (model TH Clothes LUANDA). Tolerància: ±1-2 cm.</p>
     <div class="how" data-i18n-html="guide.how"><h3>Com mesurar</h3><p>Posa una samarreta que t'estigui bé sobre una taula, ben estirada. Mesura l'amplada d'axil·la a axil·la i la llargada des de l'espatlla fins a baix, i compara-ho amb la taula.</p><p><b>Entre dues talles?</b> Tria la més gran si la vols ampla.</p></div>
     <div class="acts"><button class="btn-line" id="closeGuide" type="button" data-i18n="close">Tanca</button></div>
   </div>
@@ -1382,7 +1376,7 @@ check();
   </div>
 </dialog>
 
-<!-- Canal real de la reserva: mailto: i WhatsApp (wa.me) amb el text d'orderToText(); sense pagament en línia (el de targeta és simulat). -->
+<!-- Canal de la reserva: mailto: i WhatsApp (wa.me) amb el text d'orderToText(); sense pagament en línia. -->
 <dialog id="checkout" aria-labelledby="ck-title">
   <div class="ck">
     <div class="ck-h">
@@ -1398,46 +1392,44 @@ check();
 
 <dialog id="infoDlg" aria-labelledby="idT">
   <div class="dlg">
-    <div class="rh"><div><p class="draft" id="idDraft" hidden data-i18n="info.draft">Esborrany — pendent de revisió</p><h2 id="idT" tabindex="-1"></h2></div><div class="hx"><div class="lng lng-in" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria"><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button><span aria-hidden="true">·</span><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div><button class="x" id="idX" type="button" aria-label="Tanca" data-i18n-attr="aria-label:close">&times;</button></div></div>
+    <div class="rh"><div><h2 id="idT" tabindex="-1"></h2></div><div class="hx"><div class="lng lng-in" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria"><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button><span aria-hidden="true">·</span><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div><button class="x" id="idX" type="button" aria-label="Tanca" data-i18n-attr="aria-label:close">&times;</button></div></div>
     <div id="idBody"></div>
     <div class="acts"><button class="btn-line" id="idClose" type="button" data-i18n="close">Tanca</button></div>
   </div>
 </dialog>
 <script>
-/* Fase 4: avís de proves, diàlegs d'informació (com funciona, avís legal, privacitat, condicions, cookies), enllaços a la guia i a les preguntes */
+/* Fase 4: diàlegs d'informació (com funciona, avís legal, privacitat, condicions, cookies), enllaços a la guia i a les preguntes */
 CNL.apply(); /* tot l'HTML estàtic ja és a dalt: es tradueix ara, abans que la resta de scripts el facin servir */
 (function(){
-var P='<span class="pd">[pendent]</span>';
 var INFO={
- com:{t:'Com funciona?',draft:0,b:'<p>Això és una botiga en proves: encara no es cobra res ni s\'envien reserves de debò.</p><ol class="flex3"><li><b>Tria.</b> Escull la samarreta, l\'estampat, el color i la talla.</li><li><b>Reserva.</b> Afegeix-la a la cistella i omple les dades. No pagues res ara.</li><li><b>T\'escrivim.</b> Quan la botiga s\'obri de veritat, l\'equip de Cal Niu et dirà com pagar i com recollir-la. Ara per ara, la reserva queda guardada només al teu navegador.</li></ol>'},
- avis:{t:'Avís legal',draft:1,b:'<p>Informació general en compliment de la Llei 34/2002, de serveis de la societat de la informació (LSSI-CE).</p><h3>Titular</h3><ul><li>Nom o raó social: '+P+'</li><li>NIF: '+P+'</li><li>Adreça: '+P+'</li><li>Correu: '+P+'</li><li>Dades registrals, si escau: '+P+'</li></ul><h3>Objecte</h3><p>Aquesta web permet configurar i reservar samarretes de Cal Niu, antiga rectoria de Castellar del Riu (Berguedà). El que s\'hi recapta serveix per mantenir la casa i les activitats.</p><h3>Propietat intel·lectual</h3><p>Els dissenys, textos, logotips i imatges són de Cal Niu o s\'hi fan servir amb permís, llevat que s\'indiqui el contrari. No es poden reutilitzar sense autorització. '+P+'</p><h3>Responsabilitat</h3><p>Fem tot el possible perquè la informació sigui correcta, però pot canviar sense avís, sobretot mentre la botiga està en proves.</p><h3>Llei aplicable</h3><p>Aquest avís es regeix per la llei espanyola. Jurisdicció: '+P+'</p>'},
- privacitat:{t:'Política de privacitat',draft:1,b:'<p>Segons el Reglament (UE) 2016/679 (RGPD) i la Llei orgànica 3/2018 (LOPDGDD).</p><h3>Responsable</h3><p>'+P+' · NIF '+P+' · Adreça '+P+' · Correu '+P+'</p><h3>Quines dades i per què</h3><p>Nom, correu, telèfon (opcional) i dades de lliurament, només per gestionar la teva reserva i contactar-te sobre ella. Base legal: aplicar mesures precontractuals a petició teva.</p><h3>On es guarden</h3><p>Mentre la botiga és en proves, les dades es queden només al teu navegador i no se\'ns envien. Quan s\'obri de veritat, aquí hi posarem on es guarden i qui hi té accés: '+P+'</p><h3>Quant de temps</h3><p>'+P+'</p><h3>Destinataris</h3><p>'+P+' No tenim previst cedir les dades a tercers amb finalitats comercials.</p><h3>Els teus drets</h3><p>Pots accedir a les teves dades, rectificar-les, esborrar-les, oposar-te al tractament, limitar-lo i demanar-ne la portabilitat escrivint a '+P+'. Si creus que no ho hem fet bé, pots reclamar a l\'Agència Espanyola de Protecció de Dades (AEPD, www.aepd.es) '+P+' (autoritat a revisar segons la forma jurídica del titular).</p><h3>Notícies de Cal Niu</h3><p>No t\'enviarem notícies sense que ho demanis amb una casella pròpia i opcional. Ara no n\'hi ha cap.</p>'},
- condicions:{t:'Condicions de venda',draft:1,b:'<p>Aquestes condicions són un esborrany i no s\'apliquen mentre la botiga sigui en proves.</p><h3>Venedor</h3><p>'+P+' · NIF '+P+' · Adreça '+P+'</p><h3>Preus</h3><p>El preu final inclou tots els impostos aplicables. Règim d\'IVA: '+P+'. L\'enviament, si n\'hi ha, es mostra abans de confirmar la reserva (cost provisional: '+P+').</p><h3>Reserva i pagament</h3><p>Reservar no obliga a pagar en aquell moment. Les formes de pagament són '+P+'.</p><h3>Termini</h3><p>Estampem per encàrrec. Termini estimat de 2–3 setmanes des de la confirmació, provisional '+P+'.</p><h3>Dret de desistiment (14 dies)</h3><p>Com a consumidor tens 14 dies naturals des que reps la peça per desistir sense donar cap motiu. Cal que ens ho comuniquis i ens tornis la peça en 14 dies. Si l\'has fet servir més del necessari per provar-la, en pots respondre de la pèrdua de valor (art. 108 TRLGDCU). Les peces personalitzades poden quedar excloses (art. 103.c TRLGDCU). Com que les peces es trien entre opcions fixes i no es dissenyen a mida, aquesta excepció podria no aplicar-se; encara no ho hem confirmat. Cal revisar si el desistiment s\'hi aplica <span class="pd">[pendent de revisió]</span>. Procediment, formulari tipus i qui paga la devolució: '+P+'</p><h3>Garantia</h3><p>La llei dona una garantia legal sobre la conformitat del producte. Termini i condicions: '+P+'</p><h3>Reclamacions</h3><p>Pots escriure\'ns a '+P+'.</p>'},
- cookies:{t:'Cookies i emmagatzematge',draft:1,b:'<p>Aquesta web no fa servir cookies de seguiment, ni d\'analítica, ni de publicitat.</p><h3>Què guardem al teu navegador</h3><ul><li><b>localStorage:</b> la cistella i les reserves que has fet, perquè no es perdin si tanques la pàgina. Només al teu navegador.</li><li><b>localStorage:</b> l\'idioma que has triat.</li><li><b>sessionStorage:</b> l\'esborrany de les dades de la reserva mentre l\'omples, si has silenciat el so ambient i si ja t\'hem mostrat l\'avís del so; s\'esborra en tancar la pestanya.</li></ul><p>Són imprescindibles per al funcionament, per això no cal demanar consentiment ni hi ha bàner.</p><h3>Serveis de tercers</h3><p>Per mostrar la pàgina, el teu navegador carrega tipus de lletra de Google Fonts i la llibreria 3D des de jsDelivr; aquests serveis poden rebre la teva adreça IP. Si volem eliminar-ho o allotjar-ho nosaltres, ho actualitzarem aquí '+P+'.</p><h3>Esborrar-ho</h3><p>Pots esborrar-ho tot des de la configuració del navegador (dades del lloc).</p>'},
- proveidor:{t:'Qui la fa',draft:0,b:'<p>Abans de portar res a sobre, volem que sàpigues d\'on ve. Allò que encara no tenim tancat, ho diem tal qual.</p><dl class="spec"><div><dt>Qui l\'estampa</dt><dd>Berga Estampa (As de Camisetas), a Berga</dd></div><div><dt>Tècnica</dt><dd>'+P+'</dd></div><div class="w2"><dt>La samarreta llisa</dt><dd>Marca, model i origen '+P+'.</dd></div></dl><p class="intent"><b>La nostra intenció:</b> treballem amb una botiga del Berguedà, a mitja hora de casa. També volem cotó orgànic, però no ho direm com a fet fins que tinguem un certificat que ho acrediti.</p>'},
- material:{t:'El material',draft:0,b:'<p>Un teixit que es noti bé a la mà. Allò que encara no tenim tancat, ho diem tal qual.</p><dl class="spec"><div><dt>Composició</dt><dd>'+P+'</dd></div><div><dt>Gramatge</dt><dd>'+P+'</dd></div><div><dt>Tall</dt><dd>'+P+' · talles de la XS a la XXL</dd></div><div><dt>Certificats</dt><dd>'+P+'</dd></div><div class="w2"><dt>Cura de la peça</dt><dd>Les instruccions de rentat les posarem quan sapiguem el teixit exacte: '+P+'</dd></div></dl>'},
- terminis:{t:'Terminis i com la preparem',draft:0,b:'<p>No tenim un magatzem ple de samarretes. Les estampem quan les reserves, i per això triga una mica.</p><h3>Quan la tindràs</h3><p><b class="big" id="prodMsg">2–3 setmanes</b></p><p>Termini provisional, des que es confirma la reserva. '+P+' de confirmar amb el taller.</p><h3>Recollida a Cal Niu</h3><p>Quan estigui preparada, quedem un dia que ens vagi bé a tots dos, a la rectoria de Castellar del Riu.</p><h3>Enviament a casa teva</h3><p>Termini d\'enviament un cop preparada: '+P+'. El cost i el llindar d\'enviament gratuït són provisionals.</p>'}
+ com:{t:'Com funciona?',b:'<p>Aquí pots dissenyar la teva samarreta i reservar-la. No es compra ni es paga res en línia.</p><ol class="flex3"><li><b>Tria.</b> Escull la samarreta, l\'estampat, el color i la talla.</li><li><b>Reserva.</b> Afegeix-la a la cistella, omple les dades i envia la reserva per WhatsApp o per correu.</li><li><b>T\'escrivim.</b> L\'equip de Cal Niu et respon i acordem amb tu el pagament (Bizum, transferència o efectiu en recollir) i la recollida o l\'enviament.</li></ol>'},
+ avis:{t:'Avís legal',b:'<p>Informació general en compliment de la Llei 34/2002, de serveis de la societat de la informació (LSSI-CE).</p><h3>Titular</h3><ul><li>Cal Niu, Castellar del Riu (Berguedà)</li><li>Correu: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></li><li>WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a></li></ul><h3>Objecte</h3><p>Aquesta web permet configurar i reservar samarretes de Cal Niu, antiga rectoria de Castellar del Riu (Berguedà). No es ven ni es cobra en línia. El que s\'hi recapta serveix per mantenir la rectoria i les activitats de Cal Niu.</p><h3>Propietat intel·lectual</h3><p>Els dissenys, textos, logotips i imatges són de Cal Niu o s\'hi fan servir amb permís, llevat que s\'indiqui el contrari. No es poden reutilitzar sense autorització.</p><h3>Responsabilitat</h3><p>Fem tot el possible perquè la informació sigui correcta, però pot canviar sense avís.</p><h3>Llei aplicable</h3><p>Aquest avís es regeix per la llei espanyola.</p>'},
+ privacitat:{t:'Política de privacitat',b:'<p>Segons el Reglament (UE) 2016/679 (RGPD) i la Llei Orgànica 3/2018 (LOPDGDD).</p><h3>Responsable</h3><p>Cal Niu, Castellar del Riu (Berguedà) · <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></p><h3>Quines dades i per què</h3><p>Nom, correu, telèfon (opcional) i dades de lliurament, només per gestionar la teva reserva i contactar-te sobre ella. Base legal: aplicar mesures precontractuals a petició teva.</p><h3>On es guarden</h3><p>Mentre omples la reserva, les dades es queden al teu navegador. Només ens arriben quan envies la reserva per WhatsApp o per correu; aleshores les tenim al nostre WhatsApp o a la nostra bústia de correu.</p><h3>Destinataris</h3><p>No cedim les dades a tercers amb finalitats comercials.</p><h3>Els teus drets</h3><p>Pots accedir a les teves dades, rectificar-les, esborrar-les, oposar-te al tractament, limitar-lo i demanar-ne la portabilitat escrivint a <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. Si creus que no ho hem fet bé, pots reclamar a l\'Agència Espanyola de Protecció de Dades (AEPD, www.aepd.es).</p><h3>Notícies de Cal Niu</h3><p>No t\'enviarem notícies sense que ho demanis amb una casella pròpia i opcional. Ara no n\'hi ha cap.</p>'},
+ condicions:{t:'Condicions de la reserva',b:'<p>Aquesta web no ven ni cobra en línia: reservar una samarreta no t\'obliga a res.</p><p>El pagament i el lliurament s\'acorden amb tu per WhatsApp o per correu, un cop l\'equip de Cal Niu confirma la reserva.</p><p>Els preus inclouen els impostos. Recollida a Cal Niu: gratuït. Enviament a la península: 4,90 €, gratuït a partir de 60 €.</p>'},
+ cookies:{t:'Cookies i emmagatzematge',b:'<p>Aquesta web no fa servir cookies de seguiment, ni d\'analítica, ni de publicitat.</p><h3>Què guardem al teu navegador</h3><ul><li><b>localStorage:</b> la cistella i les reserves que has fet, perquè no es perdin si tanques la pàgina. Només al teu navegador.</li><li><b>localStorage:</b> l\'idioma que has triat.</li><li><b>sessionStorage:</b> l\'esborrany de les dades de la reserva mentre l\'omples, si has silenciat el so ambient i si ja t\'hem mostrat l\'avís del so; s\'esborra en tancar la pestanya.</li></ul><p>Són imprescindibles per al funcionament, per això no cal demanar consentiment ni hi ha bàner.</p><h3>Serveis de tercers</h3><p>Per mostrar la pàgina, el teu navegador carrega tipus de lletra de Google Fonts i la llibreria 3D des de jsDelivr; aquests serveis poden rebre la teva adreça IP.</p><h3>Esborrar-ho</h3><p>Pots esborrar-ho tot des de la configuració del navegador (dades del lloc).</p>'},
+ proveidor:{t:'Qui la fa',b:'<p>Abans de portar res a sobre, volem que sàpigues d\'on ve.</p><dl class="spec"><div><dt>Qui l\'estampa</dt><dd>Berga Estampa (As de Camisetas), a Berga</dd></div><div class="w2"><dt>La samarreta llisa</dt><dd>Model LUANDA de TH Clothes, de màniga curta.</dd></div></dl><p class="intent"><b>La nostra intenció:</b> treballem amb una botiga del Berguedà, a mitja hora de casa.</p>'},
+ material:{t:'El material',b:'<p>Un teixit que es noti bé a la mà.</p><dl class="spec"><div><dt>Composició</dt><dd>100 % cotó</dd></div><div><dt>Gramatge</dt><dd>150 g/m²</dd></div><div><dt>Tall</dt><dd>Talles de la XS a la XXL</dd></div></dl>'},
+ terminis:{t:'Terminis i com la preparem',b:'<p>No tenim un magatzem ple de samarretes. Les estampem quan les reserves, i per això triga una mica.</p><h3>Quan la tindràs</h3><p><b class="big" id="prodMsg">2–3 setmanes</b></p><p>Des que es confirma la reserva.</p><h3>Recollida a Cal Niu</h3><p>Quan estigui preparada, quedem un dia que ens vagi bé a tots dos, a la rectoria de Castellar del Riu.</p><h3>Enviament a casa teva</h3><p>Cost: 4,90 €, gratuït a partir de 60 €. El termini d\'enviament l\'acordem per WhatsApp o correu quan la peça estigui preparada.</p>'}
 };
-var PE='<span class="pd">[pendiente]</span>',PN='<span class="pd">[pending]</span>';
 var INFO_ES={
- com:{t:'¿Cómo funciona?',draft:0,b:'<p>Esto es una tienda en pruebas: todavía no se cobra nada ni se envían reservas de verdad.</p><ol class="flex3"><li><b>Elige.</b> Escoge la camiseta, el estampado, el color y la talla.</li><li><b>Reserva.</b> Añádela a la cesta y rellena tus datos. No pagas nada ahora.</li><li><b>Te escribimos.</b> Cuando la tienda abra de verdad, el equipo de Cal Niu te dirá cómo pagar y cómo recogerla. Por ahora, la reserva queda guardada solo en tu navegador.</li></ol>'},
- avis:{t:'Aviso legal',draft:1,b:'<p>Información general en cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información (LSSI-CE).</p><h3>Titular</h3><ul><li>Nombre o razón social: '+PE+'</li><li>NIF: '+PE+'</li><li>Dirección: '+PE+'</li><li>Correo: '+PE+'</li><li>Datos registrales, si procede: '+PE+'</li></ul><h3>Objeto</h3><p>Esta web permite configurar y reservar camisetas de Cal Niu, antigua casa rectoral de Castellar del Riu (Berguedà). Lo que se recauda sirve para mantener la casa y las actividades.</p><h3>Propiedad intelectual</h3><p>Los diseños, textos, logotipos e imágenes son de Cal Niu o se usan con permiso, salvo que se indique lo contrario. No se pueden reutilizar sin autorización. '+PE+'</p><h3>Responsabilidad</h3><p>Hacemos todo lo posible para que la información sea correcta, pero puede cambiar sin aviso, sobre todo mientras la tienda está en pruebas.</p><h3>Ley aplicable</h3><p>Este aviso se rige por la ley española. Jurisdicción: '+PE+'</p>'},
- privacitat:{t:'Política de privacidad',draft:1,b:'<p>Según el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p><h3>Responsable</h3><p>'+PE+' · NIF '+PE+' · Dirección '+PE+' · Correo '+PE+'</p><h3>Qué datos y para qué</h3><p>Nombre, correo, teléfono (opcional) y datos de entrega, solo para gestionar tu reserva y contactarte sobre ella. Base legal: aplicar medidas precontractuales a petición tuya.</p><h3>Dónde se guardan</h3><p>Mientras la tienda está en pruebas, los datos se quedan solo en tu navegador y no nos llegan. Cuando abra de verdad, aquí indicaremos dónde se guardan y quién tiene acceso: '+PE+'</p><h3>Cuánto tiempo</h3><p>'+PE+'</p><h3>Destinatarios</h3><p>'+PE+' No tenemos previsto ceder los datos a terceros con fines comerciales.</p><h3>Tus derechos</h3><p>Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte al tratamiento, limitarlo y pedir su portabilidad escribiendo a '+PE+'. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD, www.aepd.es) '+PE+' (autoridad a revisar según la forma jurídica del titular).</p><h3>Noticias de Cal Niu</h3><p>No te enviaremos noticias a menos que lo pidas con una casilla propia y opcional. Ahora no hay ninguna.</p>'},
- condicions:{t:'Condiciones de venta',draft:1,b:'<p>Estas condiciones son un borrador y no se aplican mientras la tienda esté en pruebas.</p><h3>Vendedor</h3><p>'+PE+' · NIF '+PE+' · Dirección '+PE+'</p><h3>Precios</h3><p>El precio final incluye todos los impuestos aplicables. Régimen de IVA: '+PE+'. El envío, si lo hay, se muestra antes de confirmar la reserva (coste provisional: '+PE+').</p><h3>Reserva y pago</h3><p>Reservar no obliga a pagar en ese momento. Las formas de pago son '+PE+'.</p><h3>Plazo</h3><p>Estampamos por encargo. Plazo estimado de 2 a 3 semanas desde la confirmación, provisional '+PE+'.</p><h3>Derecho de desistimiento (14 días)</h3><p>Como consumidor tienes 14 días naturales desde que recibes la prenda para desistir sin dar ningún motivo. Tienes que comunicárnoslo y devolvernos la prenda en 14 días. Si la has usado más de lo necesario para probarla, puedes responder de la pérdida de valor (art. 108 TRLGDCU). Las prendas personalizadas pueden quedar excluidas (art. 103.c TRLGDCU) <span class="pd">[pendiente de revisión]</span>. Procedimiento, formulario tipo y quién paga la devolución: '+PE+'</p><h3>Garantía</h3><p>La ley da una garantía legal sobre la conformidad del producto. Plazo y condiciones: '+PE+'</p><h3>Reclamaciones</h3><p>Puedes escribirnos a '+PE+'.</p>'},
- cookies:{t:'Cookies y almacenamiento',draft:1,b:'<p>Esta web no usa cookies de seguimiento, ni de analítica, ni de publicidad.</p><h3>Qué guardamos en tu navegador</h3><ul><li><b>localStorage:</b> la cesta y las reservas que has hecho, para que no se pierdan si cierras la página. Solo en tu navegador.</li><li><b>localStorage:</b> el idioma que has elegido.</li><li><b>sessionStorage:</b> el borrador de los datos de la reserva mientras lo rellenas, si has silenciado el sonido ambiente y si ya te hemos mostrado el aviso del sonido; se borra al cerrar la pestaña.</li></ul><p>Son imprescindibles para el funcionamiento, por eso no hace falta pedir consentimiento ni mostrar un aviso de cookies.</p><h3>Servicios de terceros</h3><p>Para mostrar la página, tu navegador carga tipos de letra de Google Fonts y la biblioteca 3D desde jsDelivr; estos servicios pueden recibir tu dirección IP. Si queremos eliminarlo o alojarlo nosotros, lo actualizaremos aquí '+PE+'.</p><h3>Borrarlo</h3><p>Puedes borrarlo todo desde la configuración del navegador (datos del sitio).</p>'},
- proveidor:{t:'Quién la hace',draft:0,b:'<p>Antes de que te la pongas, queremos que sepas de dónde viene. Lo que todavía no tenemos cerrado, lo decimos tal cual.</p><dl class="spec"><div><dt>Quién la estampa</dt><dd>Berga Estampa (As de Camisetas), en Berga</dd></div><div><dt>Técnica</dt><dd>'+PE+'</dd></div><div class="w2"><dt>La camiseta lisa</dt><dd>Marca, modelo y origen '+PE+'.</dd></div></dl><p class="intent"><b>Nuestra intención:</b> trabajamos con una tienda del Berguedà, a media hora de casa. También queremos algodón orgánico, pero no lo daremos por hecho hasta que tengamos un certificado que lo acredite.</p>'},
- material:{t:'El material',draft:0,b:'<p>Un tejido agradable al tacto. Lo que todavía no tenemos cerrado, lo decimos tal cual.</p><dl class="spec"><div><dt>Composición</dt><dd>'+PE+'</dd></div><div><dt>Gramaje</dt><dd>'+PE+'</dd></div><div><dt>Corte</dt><dd>'+PE+' · tallas de la XS a la XXL</dd></div><div><dt>Certificados</dt><dd>'+PE+'</dd></div><div class="w2"><dt>Cuidado de la prenda</dt><dd>Pondremos las instrucciones de lavado cuando sepamos el tejido exacto: '+PE+'</dd></div></dl>'},
- terminis:{t:'Plazos y cómo la preparamos',draft:0,b:'<p>No tenemos un almacén lleno de camisetas. Las estampamos cuando las reservas, y por eso tarda un poco.</p><h3>Cuándo la tendrás</h3><p><b class="big" id="prodMsg">de 2 a 3 semanas</b></p><p>Plazo provisional, desde que se confirma la reserva. '+PE+' de confirmar con el taller.</p><h3>Recogida en Cal Niu</h3><p>Cuando esté lista, quedamos un día que nos venga bien a los dos, en la casa rectoral de Castellar del Riu.</p><h3>Envío a tu casa</h3><p>Plazo de envío una vez lista: '+PE+'. El coste y el mínimo para el envío gratis son provisionales.</p>'}
+ com:{t:'¿Cómo funciona?',b:'<p>Aquí puedes diseñar tu camiseta y reservarla. No se compra ni se paga nada en línea.</p><ol class="flex3"><li><b>Elige.</b> Escoge la camiseta, el estampado, el color y la talla.</li><li><b>Reserva.</b> Añádela a la cesta, rellena tus datos y envía la reserva por WhatsApp o por correo.</li><li><b>Te escribimos.</b> El equipo de Cal Niu te responde y acordamos contigo el pago (Bizum, transferencia o efectivo al recoger) y la recogida o el envío.</li></ol>'},
+ avis:{t:'Aviso legal',b:'<p>Información general en cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información (LSSI-CE).</p><h3>Titular</h3><ul><li>Cal Niu, Castellar del Riu (Berguedà)</li><li>Correo: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></li><li>WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a></li></ul><h3>Objeto</h3><p>Esta web permite configurar y reservar camisetas de Cal Niu, antigua casa rectoral de Castellar del Riu (Berguedà). No se vende ni se cobra en línea. Lo que se recauda sirve para mantener la rectoría y las actividades de Cal Niu.</p><h3>Propiedad intelectual</h3><p>Los diseños, textos, logotipos e imágenes son de Cal Niu o se usan con permiso, salvo que se indique lo contrario. No se pueden reutilizar sin autorización.</p><h3>Responsabilidad</h3><p>Hacemos todo lo posible para que la información sea correcta, pero puede cambiar sin aviso.</p><h3>Ley aplicable</h3><p>Este aviso se rige por la ley española.</p>'},
+ privacitat:{t:'Política de privacidad',b:'<p>Según el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p><h3>Responsable</h3><p>Cal Niu, Castellar del Riu (Berguedà) · <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></p><h3>Qué datos y para qué</h3><p>Nombre, correo, teléfono (opcional) y datos de entrega, solo para gestionar tu reserva y contactarte sobre ella. Base legal: aplicar medidas precontractuales a petición tuya.</p><h3>Dónde se guardan</h3><p>Mientras rellenas la reserva, los datos se quedan en tu navegador. Solo nos llegan cuando envías la reserva por WhatsApp o por correo; entonces los tenemos en nuestro WhatsApp o en nuestro buzón de correo.</p><h3>Destinatarios</h3><p>No cedemos los datos a terceros con fines comerciales.</p><h3>Tus derechos</h3><p>Puedes acceder a tus datos, rectificarlos, borrarlos, oponerte al tratamiento, limitarlo y pedir su portabilidad escribiendo a <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD, www.aepd.es).</p><h3>Noticias de Cal Niu</h3><p>No te enviaremos noticias sin que lo pidas con una casilla propia y opcional. Ahora no hay ninguna.</p>'},
+ condicions:{t:'Condiciones de la reserva',b:'<p>Esta web no vende ni cobra en línea: reservar una camiseta no te obliga a nada.</p><p>El pago y la entrega se acuerdan contigo por WhatsApp o por correo, una vez el equipo de Cal Niu confirma la reserva.</p><p>Los precios incluyen los impuestos. Recogida en Cal Niu: gratis. Envío a la Península: 4,90 €, gratis a partir de 60 €.</p>'},
+ cookies:{t:'Cookies y almacenamiento',b:'<p>Esta web no usa cookies de seguimiento, ni de analítica, ni de publicidad.</p><h3>Qué guardamos en tu navegador</h3><ul><li><b>localStorage:</b> la cesta y las reservas que has hecho, para que no se pierdan si cierras la página. Solo en tu navegador.</li><li><b>localStorage:</b> el idioma que has elegido.</li><li><b>sessionStorage:</b> el borrador de los datos de la reserva mientras la rellenas, si has silenciado el sonido ambiente y si ya te hemos mostrado el aviso del sonido; se borra al cerrar la pestaña.</li></ul><p>Son imprescindibles para el funcionamiento, por eso no hace falta pedir consentimiento ni hay banner.</p><h3>Servicios de terceros</h3><p>Para mostrar la página, tu navegador carga tipos de letra de Google Fonts y la librería 3D desde jsDelivr; estos servicios pueden recibir tu dirección IP.</p><h3>Borrarlo</h3><p>Puedes borrarlo todo desde los ajustes del navegador (datos del sitio).</p>'},
+ proveidor:{t:'Quién la hace',b:'<p>Antes de que te la pongas, queremos que sepas de dónde viene.</p><dl class="spec"><div><dt>Quién la estampa</dt><dd>Berga Estampa (As de Camisetas), en Berga</dd></div><div class="w2"><dt>La camiseta lisa</dt><dd>Modelo LUANDA de TH Clothes, de manga corta.</dd></div></dl><p class="intent"><b>Nuestra intención:</b> trabajamos con una tienda del Berguedà, a media hora de casa.</p>'},
+ material:{t:'El material',b:'<p>Un tejido agradable al tacto.</p><dl class="spec"><div><dt>Composición</dt><dd>100 % algodón</dd></div><div><dt>Gramaje</dt><dd>150 g/m²</dd></div><div><dt>Corte</dt><dd>Tallas de la XS a la XXL</dd></div></dl>'},
+ terminis:{t:'Plazos y cómo la preparamos',b:'<p>No tenemos un almacén lleno de camisetas. Las estampamos cuando las reservas, y por eso tarda un poco.</p><h3>Cuándo la tendrás</h3><p><b class="big" id="prodMsg">2–3 semanas</b></p><p>Desde que se confirma la reserva.</p><h3>Recogida en Cal Niu</h3><p>Cuando esté preparada, quedamos un día que nos venga bien a los dos, en la rectoría de Castellar del Riu.</p><h3>Envío a tu casa</h3><p>Coste: 4,90 €, gratis a partir de 60 €. El plazo de envío lo acordamos por WhatsApp o correo cuando la prenda esté preparada.</p>'}
 };
 var INFO_EN={
- com:{t:'How does it work?',draft:0,b:'<p>This is a test shop: nothing is charged and no real reservations are sent yet.</p><ol class="flex3"><li><b>Choose.</b> Pick the T-shirt, print, colour and size.</li><li><b>Reserve.</b> Add it to your basket and fill in your details. You don’t pay anything now.</li><li><b>We get in touch.</b> When the shop opens for real, the Cal Niu team will tell you how to pay and how to collect it. For now, the reservation is only saved in your browser.</li></ol>'},
- avis:{t:'Legal notice',draft:1,b:'<p>General information under Spanish Law 34/2002 on information society services (LSSI-CE).</p><h3>Owner</h3><ul><li>Name or company name: '+PN+'</li><li>Tax ID (NIF): '+PN+'</li><li>Address: '+PN+'</li><li>Email: '+PN+'</li><li>Registration details, if applicable: '+PN+'</li></ul><h3>Purpose</h3><p>This website lets you design and reserve T-shirts from Cal Niu, the old rectory in Castellar del Riu (Berguedà). The money raised helps look after the house and its activities.</p><h3>Intellectual property</h3><p>The designs, texts, logos and images belong to Cal Niu or are used with permission, unless stated otherwise. They may not be reused without authorisation. '+PN+'</p><h3>Liability</h3><p>We do our best to keep the information accurate, but it may change without notice, especially while the shop is a test.</p><h3>Applicable law</h3><p>This notice is governed by Spanish law. Jurisdiction: '+PN+'</p>'},
- privacitat:{t:'Privacy policy',draft:1,b:'<p>Under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p><h3>Data controller</h3><p>'+PN+' · Tax ID '+PN+' · Address '+PN+' · Email '+PN+'</p><h3>What data and why</h3><p>Name, email, phone (optional) and delivery details, only to handle your reservation and contact you about it. Legal basis: taking pre-contractual steps at your request.</p><h3>Where it is stored</h3><p>While the shop is a test, your data stays in your browser only and is not sent to us. When it opens for real, we will explain here where it is stored and who can access it: '+PN+'</p><h3>How long</h3><p>'+PN+'</p><h3>Recipients</h3><p>'+PN+' We have no plans to share your data with third parties for commercial purposes.</p><h3>Your rights</h3><p>You can access, correct or delete your data, object to or restrict its processing, and ask for portability by writing to '+PN+'. If you think we haven’t handled it properly, you can complain to the Spanish Data Protection Agency (AEPD, www.aepd.es) '+PN+' (authority to be confirmed depending on the owner’s legal form).</p><h3>Cal Niu news</h3><p>We won’t send you news unless you ask for it with its own optional tick box. There isn’t one right now.</p>'},
- condicions:{t:'Terms of sale',draft:1,b:'<p>These terms are a draft and do not apply while the shop is a test.</p><h3>Seller</h3><p>'+PN+' · Tax ID '+PN+' · Address '+PN+'</p><h3>Prices</h3><p>The final price includes all applicable taxes. VAT scheme: '+PN+'. Delivery, if any, is shown before you confirm the reservation (provisional cost: '+PN+').</p><h3>Reservation and payment</h3><p>Reserving doesn’t oblige you to pay at that moment. Payment methods: '+PN+'.</p><h3>Timing</h3><p>We print to order. Estimated time of 2–3 weeks from confirmation, provisional '+PN+'.</p><h3>Right of withdrawal (14 days)</h3><p>As a consumer you have 14 calendar days from receiving the item to withdraw without giving a reason. You need to let us know and send the item back within 14 days. If you have used it more than needed to try it on, you may be liable for the loss in value (art. 108 TRLGDCU). Personalised items may be excluded (art. 103.c TRLGDCU). Because customers choose from fixed options rather than designing their own, this exception may not apply; we haven’t confirmed this yet. We still need to confirm whether withdrawal applies <span class="pd">[pending review]</span>. Procedure, model form and who pays for the return: '+PN+'</p><h3>Guarantee</h3><p>The law gives a legal guarantee of conformity for the product. Period and conditions: '+PN+'</p><h3>Complaints</h3><p>You can write to us at '+PN+'.</p>'},
- cookies:{t:'Cookies and storage',draft:1,b:'<p>This website does not use tracking, analytics or advertising cookies.</p><h3>What we keep in your browser</h3><ul><li><b>localStorage:</b> your basket and the reservations you’ve made, so they aren’t lost if you close the page. Only in your browser.</li><li><b>localStorage:</b> the language you chose.</li><li><b>sessionStorage:</b> the draft of your reservation details while you fill them in, whether you’ve muted the background sound and whether we’ve already shown you the sound tip; it’s deleted when you close the tab.</li></ul><p>These are essential for the site to work, so no consent is needed and there’s no banner.</p><h3>Third-party services</h3><p>To show the page, your browser loads fonts from Google Fonts and the 3D library from jsDelivr; these services may receive your IP address. If we decide to remove them or host them ourselves, we’ll update this '+PN+'.</p><h3>Deleting it</h3><p>You can delete it all from your browser settings (site data).</p>'},
- proveidor:{t:'Who makes it',draft:0,b:'<p>Before you wear anything, we want you to know where it comes from. Where something isn’t settled yet, we say so plainly.</p><dl class="spec"><div><dt>Who prints it</dt><dd>Berga Estampa (As de Camisetas), in Berga</dd></div><div><dt>Technique</dt><dd>'+PN+'</dd></div><div class="w2"><dt>The blank T-shirt</dt><dd>Brand, model and origin '+PN+'.</dd></div></dl><p class="intent"><b>What we’re aiming for:</b> we work with a print shop in the Berguedà, half an hour from home. We’d also like organic cotton, but we won’t claim it until we have a certificate to prove it.</p>'},
- material:{t:'The fabric',draft:0,b:'<p>A fabric that feels good in your hand. Where something isn’t settled yet, we say so plainly.</p><dl class="spec"><div><dt>Composition</dt><dd>'+PN+'</dd></div><div><dt>Weight</dt><dd>'+PN+'</dd></div><div><dt>Fit</dt><dd>'+PN+' · sizes XS to XXL</dd></div><div><dt>Certificates</dt><dd>'+PN+'</dd></div><div class="w2"><dt>Care</dt><dd>We’ll add washing instructions once we know the exact fabric: '+PN+'</dd></div></dl>'},
- terminis:{t:'Timing and how we make it',draft:0,b:'<p>We don’t have a warehouse full of T-shirts. We print them when you reserve, which is why it takes a little while.</p><h3>When you’ll have it</h3><p><b class="big" id="prodMsg">2–3 weeks</b></p><p>Provisional timeframe, from when the reservation is confirmed. '+PN+' confirmation with the print shop.</p><h3>Collection at Cal Niu</h3><p>When it’s ready, we’ll arrange a day that suits us both, at the rectory in Castellar del Riu.</p><h3>Delivery to your home</h3><p>Delivery time once it’s ready: '+PN+'. The cost and the free-delivery threshold are provisional.</p>'}
+ com:{t:'How does it work?',b:'<p>Here you can design your T-shirt and reserve it. Nothing is bought or paid for online.</p><ol class="flex3"><li><b>Choose.</b> Pick the T-shirt, print, colour and size.</li><li><b>Reserve.</b> Add it to your basket, fill in your details and send the reservation by WhatsApp or by email.</li><li><b>We get in touch.</b> The Cal Niu team replies and we agree the payment (Bizum, bank transfer or cash on collection) and the pick-up or delivery with you.</li></ol>'},
+ avis:{t:'Legal notice',b:'<p>General information under Spanish Law 34/2002 on information society services (LSSI-CE).</p><h3>Owner</h3><ul><li>Cal Niu, Castellar del Riu (Berguedà)</li><li>Email: <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></li><li>WhatsApp: <a href="https://wa.me/34617575495" target="_blank" rel="noopener">+34 617 575 495</a></li></ul><h3>Purpose</h3><p>This website lets you set up and reserve Cal Niu T-shirts. Cal Niu is the former rectory of Castellar del Riu (Berguedà). Nothing is sold or charged online. What is raised goes to looking after the rectory and the activities of Cal Niu.</p><h3>Intellectual property</h3><p>The designs, texts, logos and images belong to Cal Niu or are used with permission, unless stated otherwise. They may not be reused without authorisation.</p><h3>Liability</h3><p>We do our best to keep the information correct, but it may change without notice.</p><h3>Governing law</h3><p>This notice is governed by Spanish law.</p>'},
+ privacitat:{t:'Privacy policy',b:'<p>Under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p><h3>Data controller</h3><p>Cal Niu, Castellar del Riu (Berguedà) · <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a></p><h3>What data and why</h3><p>Name, email, phone (optional) and delivery details, only to handle your reservation and contact you about it. Legal basis: taking pre-contractual steps at your request.</p><h3>Where it is kept</h3><p>While you fill in the reservation, the data stays in your browser. It only reaches us when you send the reservation by WhatsApp or by email; then we keep it in our WhatsApp or our mailbox.</p><h3>Recipients</h3><p>We do not share your data with third parties for commercial purposes.</p><h3>Your rights</h3><p>You can access, correct or delete your data, object to its processing, restrict it and ask for portability by writing to <a href="mailto:som.calniu@gmail.com">som.calniu@gmail.com</a>. If you think we have not handled it properly, you can complain to the Spanish Data Protection Agency (AEPD, www.aepd.es).</p><h3>Cal Niu news</h3><p>We won’t send you news unless you ask for it with a separate, optional tick box. There isn’t one at the moment.</p>'},
+ condicions:{t:'Reservation terms',b:'<p>This website does not sell or charge online: reserving a T-shirt doesn’t commit you to anything.</p><p>Payment and delivery are agreed with you by WhatsApp or by email, once the Cal Niu team confirms the reservation.</p><p>Prices include taxes. Collection at Cal Niu: free. Delivery within mainland Spain: €4.90, free from €60.</p>'},
+ cookies:{t:'Cookies and storage',b:'<p>This website does not use tracking, analytics or advertising cookies.</p><h3>What we keep in your browser</h3><ul><li><b>localStorage:</b> your basket and the reservations you have made, so they aren’t lost if you close the page. Only in your browser.</li><li><b>localStorage:</b> the language you chose.</li><li><b>sessionStorage:</b> the draft of your reservation details while you fill them in, whether you muted the ambient sound and whether we have already shown you the sound notice; it is deleted when you close the tab.</li></ul><p>These are essential for the site to work, so no consent is needed and there is no banner.</p><h3>Third-party services</h3><p>To show the page, your browser loads fonts from Google Fonts and the 3D library from jsDelivr; these services may receive your IP address.</p><h3>Deleting it</h3><p>You can delete everything from your browser settings (site data).</p>'},
+ proveidor:{t:'Who makes it',b:'<p>Before you wear anything, we want you to know where it comes from.</p><dl class="spec"><div><dt>Who prints it</dt><dd>Berga Estampa (As de Camisetas), in Berga</dd></div><div class="w2"><dt>The plain T-shirt</dt><dd>TH Clothes LUANDA model, short sleeve.</dd></div></dl><p class="intent"><b>Our intention:</b> we work with a shop in the Berguedà, half an hour from home.</p>'},
+ material:{t:'The fabric',b:'<p>A fabric that feels good in your hand.</p><dl class="spec"><div><dt>Composition</dt><dd>100% cotton</dd></div><div><dt>Weight</dt><dd>150 g/m²</dd></div><div><dt>Cut</dt><dd>Sizes XS to XXL</dd></div></dl>'},
+ terminis:{t:'Timing and how we make it',b:'<p>We don’t have a warehouse full of T-shirts. We print them when you reserve, which is why it takes a little while.</p><h3>When you’ll have it</h3><p><b class="big" id="prodMsg">2–3 weeks</b></p><p>From when the reservation is confirmed.</p><h3>Collection at Cal Niu</h3><p>When it’s ready, we’ll agree a day that suits us both, at the rectory in Castellar del Riu.</p><h3>Delivery to your home</h3><p>Cost: €4.90, free from €60. We agree the delivery time by WhatsApp or email once the T-shirt is ready.</p>'}
 };
 function infoSet(){return CNL.lang==='es'?INFO_ES:CNL.lang==='en'?INFO_EN:INFO}
 var dlg=document.getElementById('infoDlg'),opener=null;
@@ -1445,8 +1437,7 @@ if(!dlg)return;
 function fillInfo(k){
  var d=infoSet()[k]||INFO[k];if(!d)return false;
  document.getElementById('idT').textContent=d.t;
- document.getElementById('idDraft').hidden=!d.draft;
- document.getElementById('idBody').innerHTML=d.b;
+  document.getElementById('idBody').innerHTML=d.b;
  if(k==='terminis'){var pm=document.getElementById('prodMsg');if(pm)pm.textContent=_t('prod.short')}
  return true;
 }
@@ -1494,12 +1485,11 @@ window.addEventListener('load',function(){setTimeout(fromHash,400)});
 <!-- UI, estat, cistella i alternativa SVG (no depèn de Three.js) -->
 <script>
 (function(){
-// PENDENT: valors provisionals, confirmar amb Laura
 const BOTIGA={
  storeKey:'calniu.botiga.v2',oldKey:'calniu-cistella-3d',draftKey:'calniu.botiga.draft.v1',maxQty:10,
  pickup:{label:'Recollida a Cal Niu, Castellar del Riu',cents:0,slots:['Dissabte matí','Diumenge tarda','Ho acordem per missatge']},
  shipping:{label:'Enviament a domicili',cents:490,freeFromCents:6000,area:'península'},
- contact:{email:'reserves@exemple.cat',whatsapp:'34617575495',instagram:'som.calniu',pendent:true}, // WhatsApp i Instagram reals (de calniu.com); el correu encara és un marcador. Mentre pendent=true, l'enviament de reserves no s'obre (només Copiar i Descarregar)
+ contact:{email:'som.calniu@gmail.com',whatsapp:'34617575495',instagram:'som.calniu',pendent:false}, // reserva per WhatsApp o correu; no hi ha pagament en línia
  payLater:['Bizum','Transferència','Efectiu en recollir'],
  production:'Estampació per encàrrec · 2–3 setmanes'
 };
@@ -1547,7 +1537,7 @@ var PRINT={
  groc:['#2B2A27','#2B2A27','#2B2A27','#2B2A27','#2B2A27','#2B2A27'],
  carbo:['#EFE8DA','#EFE8DA','#EFE8DA','#EFE8DA','#EFE8DA','#EFE8DA']
 };
-var BASE={XS:[46,64],S:[49,66],M:[52,68],L:[55,70],XL:[58,72],XXL:[61,74]};
+var BASE={XS:[47,67],S:[50,69],M:[53,72],L:[56,74],XL:[59,76],XXL:[62,79]}; /* ample × llarg en cm, model TH Clothes LUANDA */
 var fmt=new Intl.NumberFormat('ca-ES',{style:'currency',currency:'EUR'});
 function eurCA(c){return fmt.format(c/100)} /* format català: només per al missatge de l'equip (orderToText) */
 function eur(c){return CNL.eur(c)} /* format de la interfície, segons l'idioma */
@@ -1629,7 +1619,7 @@ function cleanOrder(o){
   var mode=o.delivery.mode==='shipping'?'shipping':'pickup',a=o.delivery.address,ad=null;
   if(mode==='shipping'){if(!a||typeof a!=='object')return null;ad={l1:str(a.l1,120),l2:str(a.l2,120),cp:str(a.cp,10),poble:str(a.poble,80),prov:str(a.prov,60)}}
   var canal=['Correu','WhatsApp','Telèfon'].indexOf(o.client.canal)>-1?o.client.canal:'Correu';
-  var metode=o.pay.metode==='card'?'card':'later';
+  var metode='later';
   return{id:o.id,estat:'preparada',createdAt:o.createdAt,lines:lines,totals:computeTotals(lines,mode),
    delivery:{mode:mode,slot:mode==='pickup'?str(o.delivery.slot,60):'',address:ad},
    client:{nom:str(o.client.nom,80),email:str(o.client.email,120),tel:telDigitsOf(str(o.client.tel,30)),canal:canal},
@@ -1685,7 +1675,7 @@ var V={
  adr1:function(d){return String(d.adr1||'').trim().length>=3?'':_t('v.adr1')},
  cp:function(d){var c=String(d.cp||'').trim();if(!/^\d{5}$/.test(c))return _t('v.cp');if(d.mode!=='shipping')return '';return !cpKnown(c)?_t('v.cp'):!isPeninsula(c)?msgPen():''},
  poble:function(d){return String(d.poble||'').trim()?'':_t('v.poble')},
- pay:function(d){return d.pay==='later'||d.pay==='card'?'':_t('v.pay')},
+ pay:function(d){return d.pay==='later'?'':_t('v.pay')},
  ok:function(d){return d.ok?'':_t('v.ok')}
 };
 /* reserva: parts congelades (peces amb noms i imports, totals, lliurament, client); hash per reaprofitar el mateix número si res no canvia */
@@ -1706,7 +1696,6 @@ function buildOrder(cart,d,now,rng){
 }
 /* serialitzador únic: copiar, correu, WhatsApp, .txt i resum ho fan servir */
 function payText(o){
- if(o.pay.metode==='card')return o.estat==='pagada-prova'?'Targeta (Stripe, MODE DE PROVA: no s\'ha cobrat res)':'Targeta (Stripe, mode de prova)';
  return 'Reserva i paga després'+(o.pay.pref?': '+o.pay.pref:'');
 }
 function deliveryText(o){
@@ -1735,7 +1724,7 @@ function stateLabel(e){var k='st.'+e,s=_t(k);return s===k?e:s}
 /* ===== fi de la lògica pura ===== */
 /* autoprova: ?test=1 → PASS/FAIL a la consola (no toca localStorage) */
 function selfTest(){
- var res=[],sample={nom:'Anna Puig',email:'anna@exemple.cat',tel:'600 11 22 33',canal:'WhatsApp',mode:'pickup',slot:'Dissabte matí',adr1:'',adr2:'',cp:'',poble:'',prov:'',notes:'',pay:'later',payPref:'Bizum'};
+ var res=[],sample={nom:'Anna Puig',email:'anna@correu.cat',tel:'600 11 22 33',canal:'WhatsApp',mode:'pickup',slot:'Dissabte matí',adr1:'',adr2:'',cp:'',poble:'',prov:'',notes:'',pay:'later',payPref:'Bizum'};
  function t(name,fn){var ok=false,err='';try{var r=fn();ok=r===true;if(typeof r==='string')err=' ('+r.replace(/\n/g,' | ')+')'}catch(e){err=' ('+e.message+')'}res.push(ok);console[ok?'log':'error']((ok?'PASS ':'FAIL ')+name+err)}
  var cartS=[makeLine(0,0,idxOf(COLORS,'salvia'),'M',2)];
  t('cèntims: 3×2200+1×2800=9400',function(){var T=computeTotals([{qty:3,unitCents:2200},{qty:1,unitCents:2800}],'pickup');return T.subtotalCents===9400&&T.totalCents===9400&&T.items===4});
@@ -1764,6 +1753,8 @@ function selfTest(){
   return (x.indexOf('RESERVA '+o.id+' · 13/11/2026')===0&&x.indexOf('2 × CURTA-NIU-SALVIA-M · Samarreta Niu, verd sàlvia, talla M · 44,00 €')>-1&&x.indexOf('Total: 44,00 €')>-1&&x.indexOf('Canal preferit: WhatsApp')>-1&&x.indexOf('Bizum')>-1&&orderToMailto(o).url.indexOf('mailto:')===0)||x});
  t('correu massa llarg: es retalla però conserva el número',function(){var o=buildOrder(cartS,sample,new Date(),Math.random),big=Object.assign({},o,{notes:new Array(300).join('nota ')}),m=orderToMailto(big);
   return m.long===true&&m.url.length<1800&&m.url.indexOf(encodeURIComponent(o.id))>-1});
+ t('contacte real: correu i WhatsApp sense pagament en línia',function(){var o=buildOrder(cartS,sample,new Date(2026,10,13,18,42),Math.random),m=orderToMailto(o).url,w=orderToWhatsapp(o),x=orderToText(o);
+  return (BOTIGA.contact.pendent===false&&m.indexOf('mailto:som.calniu@gmail.com?subject=')===0&&w.indexOf('https://wa.me/34617575495?text=')===0&&x.indexOf('Pagament: Reserva i paga després: Bizum')>-1&&x.toLowerCase().indexOf('targeta')<0&&V.pay({pay:'later'})===''&&V.pay({pay:'card'})!=='')||x});
  t('historial: mai més de 20 i sense dades personals',function(){var o=buildOrder(cartS,sample,new Date(),Math.random),l=[];for(var i=0;i<25;i++){var q=Object.assign({},o,{id:'CN-2611-AAA'+ID_ALPHA.charAt(i)});l=pushHistory(l,q)}
   var s=JSON.stringify(l);return l.length===20&&s.indexOf('anna@')<0&&s.indexOf('Anna')<0&&validHist(l[0])});
  t('reserva pendent: id maliciós descartat; vàlida es reconstrueix',function(){var o=buildOrder(cartS,sample,new Date(),Math.random);
@@ -1887,7 +1878,7 @@ function render(noSave){
  el('subV').textContent=eur(T.subtotalCents);
  var ord=el('order'),why=el('orderWhy');
  ord.setAttribute('aria-disabled',String(!n));
- why.textContent=n?(BOTIGA.contact.pendent?_t('cart.why.test'):_t('cart.why.real')):_t('cart.why.empty');
+ why.textContent=n?_t('cart.why.real'):_t('cart.why.empty');
  el('memNote').textContent=memOnly?_t('cart.mem'):(store.dropped?_t('notice',{n:store.dropped}):'');
  updateResLinks();
  var bn=el('cartBanner'),o=store.order;
@@ -2077,7 +2068,7 @@ rs.addEventListener('click',function(e){
  if(t.id==='rsBack'){rsRender();el('rt').focus({preventScroll:true});return}
  if(t.id==='rsWipe'){el('rsFoot').innerHTML='<p class="exit" role="alert">'+_t('res.wipeQ')+'</p><button type="button" class="btn-line" id="rsNo">'+_t('res.wipeNo')+'</button><button type="button" class="btn-pill" id="rsYes">'+_t('res.wipeYes')+'</button>';el('rsNo').focus({preventScroll:true});return}
  if(t.id==='rsNo'){rsRender();el('rsWipe').focus({preventScroll:true});return}
- if(t.id==='rsYes'){store.orders=[];store.order=null;cardTry=null;clearDraft();save();render();rsRender();el('rt').focus({preventScroll:true});say(_t('res.wiped'));return}
+ if(t.id==='rsYes'){store.orders=[];store.order=null;clearDraft();save();render();rsRender();el('rt').focus({preventScroll:true});say(_t('res.wiped'));return}
  if(t.dataset.rs!=null){var o=resList()[+t.dataset.rs];if(!o)return;
   if(o.estat==='preparada'&&o.client){rsSkipFocus=true;rs.close();if(drawer.classList.contains('on'))close(true);else opener=rsOpener;openCheckout('done')}
   else rsDetail(o)}
@@ -2119,11 +2110,11 @@ el('order').addEventListener('click',function(){
  close(true);openCheckout();
 });
 
-/* ===== checkout: dialog de 3 passos (Dades → Lliurament → Revisió i pagament) + pagament de prova + confirmació ===== */
+/* ===== checkout: dialog de 3 passos (Dades → Lliurament → Revisió) + confirmació amb enviament per WhatsApp o correu ===== */
 var D=blankD(),view='steps',step=1,retTo=0,exitAsk=false,ckOpener=null,draftTm=0,ERRICO='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>';
 function blankD(){return{nom:'',email:'',tel:'',canal:'Correu',mode:'pickup',slot:BOTIGA.pickup.slots[0],adr1:'',adr2:'',cp:'',poble:'',prov:'',notes:'',pay:'later',payPref:'',ok:false}}
 function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function loadDraft(){try{var j=JSON.parse(sessionStorage.getItem(BOTIGA.draftKey));if(j&&j.d){D=Object.assign(blankD(),j.d);D.ok=false;return j.step||1}}catch(e){}return 1}
+function loadDraft(){try{var j=JSON.parse(sessionStorage.getItem(BOTIGA.draftKey));if(j&&j.d){D=Object.assign(blankD(),j.d);D.ok=false;D.pay='later';return j.step||1}}catch(e){}return 1}
 function saveDraftSoon(){clearTimeout(draftTm);draftTm=setTimeout(function(){try{sessionStorage.setItem(BOTIGA.draftKey,JSON.stringify({d:D,step:step}))}catch(e){}},300)}
 function clearDraft(){clearTimeout(draftTm);try{sessionStorage.removeItem(BOTIGA.draftKey)}catch(e){}D=blankD()}
 function telDigits(){return telDigitsOf(D.tel)}
@@ -2170,11 +2161,11 @@ function stepBody(n){
  var T=computeTotals(cart,D.mode),b='';
  if(n===1){
   b=fld('nom',_t('f.nom'),{attrs:'autocomplete="name" required'})
-   +fld('email',_t('f.email'),{type:'email',hint:BOTIGA.contact.pendent?_t('f.email.h.test'):_t('f.email.h.real'),attrs:'autocomplete="email" inputmode="email" required'})
+   +fld('email',_t('f.email'),{type:'email',hint:_t('f.email.h.real'),attrs:'autocomplete="email" inputmode="email" required'})
    +fld('tel',_t('f.tel'),{type:'tel',opt:1,hint:_t('f.tel.h'),attrs:'autocomplete="tel" inputmode="tel"'})
-   +'<fieldset class="fs"><legend>'+(BOTIGA.contact.pendent?_t('f.canal.test'):_t('f.canal.real'))+'</legend><div class="seg">'
+   +'<fieldset class="fs"><legend>'+_t('f.canal.real')+'</legend><div class="seg">'
    +['Correu','WhatsApp','Telèfon'].map(function(c){return '<label><input type="radio" name="canal" value="'+c+'"'+(D.canal===c?' checked':'')+'><span>'+h(canalLabel(c))+'</span></label>'}).join('')+'</div></fieldset>'
-   +'<p class="priv">'+(BOTIGA.contact.pendent?_t('ck.priv.test'):_t('ck.priv.real'))+'</p>';
+   +'<p class="priv">'+_t('ck.priv.real')+'</p>';
  }else if(n===2){
   var P=BOTIGA.pickup,SH=BOTIGA.shipping,left=T.freeLeftCents;
   var pk=radio('mode','pickup',_t('del.pickup'),_t('ck.pick.sub'),D.mode==='pickup')
@@ -2205,16 +2196,14 @@ function reviewHtml(T){
 function payHtml(T){
  var later=BOTIGA.payLater.filter(function(p){return D.mode==='shipping'?p!==BOTIGA.payLater[2]:true});
  var ll=later.map(function(p){var l=payLabel(p);return p==='Bizum'?l:l.charAt(0).toLowerCase()+l.slice(1)}),lst=ll.length>1?ll.slice(0,-1).join(', ')+_t('list.or')+ll[ll.length-1]:ll.join('');
- return '<fieldset class="fs"><legend>'+_t('pay.how')+'</legend>'
-  +radio('pay','card',_t('pay.card'),_t('pay.card.sub'),D.pay==='card')
-  +radio('pay','later',_t('pay.later'),(BOTIGA.contact.pendent?_t('pay.later.sub.test',{list:lst}):_t('pay.later.sub.real',{list:lst})),D.pay==='later')
-  +(D.pay==='later'?'<div class="sub"><label for="f-payPref">'+_t('f.payPref')+' <span class="opt">'+_t('opt')+'</span></label><select id="f-payPref" name="payPref"><option value="">'+_t('pay.nopref')+'</option>'+later.map(function(p){return '<option value="'+h(p)+'"'+(p===D.payPref?' selected':'')+'>'+h(payLabel(p))+'</option>'}).join('')+'</select></div>':'')
-  +'<p class="err" id="e-pay" hidden></p></fieldset>'
-  +'<div class="fld chk"><label class="cb"><input type="checkbox" name="ok" id="f-ok"'+(D.ok?' checked':'')+' aria-describedby="e-ok"><span>'+_t('ok.'+(BOTIGA.contact.pendent?'test':'real')+'.'+(D.pay==='card'?'card':'later'))+'</span></label><p class="err" id="e-ok" hidden></p></div>'
+ return '<section class="rv payinfo"><div class="rvh"><h3>'+_t('pay.how')+'</h3></div><p><b>'+_t('pay.later')+'</b></p><p class="hint">'+_t('pay.later.sub.real',{list:lst})+'</p>'
+  +'<div class="sub"><label for="f-payPref">'+_t('f.payPref')+' <span class="opt">'+_t('opt')+'</span></label><select id="f-payPref" name="payPref"><option value="">'+_t('pay.nopref')+'</option>'+later.map(function(p){return '<option value="'+h(p)+'"'+(p===D.payPref?' selected':'')+'>'+h(payLabel(p))+'</option>'}).join('')+'</select></div>'
+  +'<p class="err" id="e-pay" hidden></p></section>'
+  +'<div class="fld chk"><label class="cb"><input type="checkbox" name="ok" id="f-ok"'+(D.ok?' checked':'')+' aria-describedby="e-ok"><span>'+_t('ok.real.later')+'</span></label><p class="err" id="e-ok" hidden></p></div>'
   +'<p class="hint">'+h(_t('prod'))+'.</p>';
 }
 function STEPN_(i){return _t('step.'+(i+1))}function STEPT_(i){return _t('stept.'+(i+1))}
-function finalLabel(){return D.pay==='card'?_t('ck.final.card'):_t(BOTIGA.contact.pendent?'ck.final.later.test':'ck.final.later')}
+function finalLabel(){return _t('ck.final.later')}
 function setHead(eyebrow,title,showSteps){
  el('ckEyebrow').textContent=eyebrow;el('ck-title').textContent=title;
  var ol=el('ckSteps');ol.hidden=!showSteps;
@@ -2251,9 +2240,9 @@ function requestClose(){
   el('ckStay').focus({preventScroll:true});return}
  doClose();
 }
-function doClose(){endPay(false);if(ck.open)ck.close();setLock('c',false)}
+function doClose(){if(ck.open)ck.close();setLock('c',false)}
 ck.addEventListener('close',function(){exitAsk=false;if(view==='steps'){clearTimeout(draftTm);try{sessionStorage.setItem(BOTIGA.draftKey,JSON.stringify({d:D,step:step}))}catch(e){}}
- endPay(false);setLock('c',false);ck.style.removeProperty('--vvh');ck.style.removeProperty('--vvt');
+ setLock('c',false);ck.style.removeProperty('--vvh');ck.style.removeProperty('--vvt');
  (ckOpener||el('openCart')).focus({preventScroll:true})});
 ck.addEventListener('cancel',function(e){e.preventDefault();if(exitAsk){exitAsk=false;renderStep();return}requestClose()});
 function setVal(t){
@@ -2271,7 +2260,7 @@ function onChange(e){
   renderStep('input[name="mode"]:checked');var T=computeTotals(cart,D.mode);
   say(D.mode==='shipping'?_t('say.ship',{d:T.deliveryCents?eur(T.deliveryCents):_t('free.l'),t:eur(T.totalCents)}):_t('say.pick',{t:eur(T.totalCents)}));
  }else if(t.name==='canal'){var pe=el('e-tel');if(pe&&!pe.hidden)showErr('tel',VAL.tel())}
- else if(t.name==='pay'){D.ok=false;renderStep('input[name="pay"]:checked');say(D.pay==='card'?_t('say.card'):_t('say.later'))}
+
 }
 ck.addEventListener('change',onChange);
 ck.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='radio'&&e.target.type!=='checkbox'&&view==='steps'){e.preventDefault();next()}});
@@ -2313,14 +2302,14 @@ ck.addEventListener('click',function(e){
  if(t.id==='ckKeep'){exitAsk=false;renderStep();return}
  if(t.id==='ckReplace'){exitAsk=false;finish(true);return}
  if(t.id==='ckSent')return markSent();
- if(t.id==='ckDel'){if(!window.confirm(_t('ck.delQ')))return;store.order=null;cardTry=null;clearDraft();save();render();doClose();say(_t('ck.deleted'));return}
+ if(t.id==='ckDel'){if(!window.confirm(_t('ck.delQ')))return;store.order=null;clearDraft();save();render();doClose();say(_t('ck.deleted'));return}
  if(t.id==='ckCopy')return copyOrder();
  if(t.id==='ckDl')return downloadOrder();
  if(t.id==='ckMail'){var o=store.order,m=orderToMailto(o);if(m.long)copyOrder()}
 });
 function ckGoCart(){doClose();setTimeout(open,0)}
 /* ---- creació única de la reserva: el mateix número mentre la cistella i les dades no canviïn ---- */
-var finishing=false,payCb=null,cardTry=null,reviewedKey='';
+var finishing=false,reviewedKey='';
 /* la cistella que es va pintar a la revisió (pas 3): una altra pestanya la pot canviar (esdeveniment storage) sense que aquesta revisió es torni a pintar */
 function cartKey(){return JSON.stringify(cart.map(function(l){return[l.sku,l.qty]}))}
 function reviewStale(){
@@ -2331,13 +2320,8 @@ function reviewStale(){
 }
 function makeOrder(){
  var hs=orderHash(cart,D),o=store.order;
- if(D.pay==='later'){
-  if(o&&o.estat==='preparada'&&o.hash===hs)return o;
-  o=buildOrder(cart,D,new Date(),Math.random);store.order=o;save();return o;
- }
- /* amb targeta, la comanda viu en memòria fins que el pagament es resol; en reintentar amb la mateixa cistella, torna el mateix número */
- if(cardTry&&cardTry.hash===hs)return cardTry;
- cardTry=buildOrder(cart,D,new Date(),Math.random);return cardTry;
+ if(o&&o.estat==='preparada'&&o.hash===hs)return o;
+ o=buildOrder(cart,D,new Date(),Math.random);store.order=o;save();return o;
 }
 function askReplace(p){
  exitAsk=true;
@@ -2353,61 +2337,26 @@ async function finish(force){
  var btn=el('ckNext');if(btn)btn.setAttribute('aria-disabled','true');
  try{
   var o=makeOrder();
-  if(o.pay.metode==='card'){
-   var r=await iniciarPagamentStripe(o);
-   /* mentre era a la pantalla de pagament, una altra pestanya pot haver canviat la cistella: no es «paga» res i es torna a la revisió */
-   if(r&&r.ok&&(!cart.length||cartKey()!==reviewedKey)){cardTry=null;finishing=false;reviewStale();return}
-   if(r&&r.ok){o.estat='pagada-prova';cardTry=null;store.order=o;store.orders=pushHistory(store.orders,o);removeOrderLines(o);save();clearDraft();render();view='done';renderDone();focusTitle();celebrate();say(_t('say.paid',{id:o.id}))}
-   else{finishing=false;if(ck.open)goStep(3);else{step=3;view='steps';renderStep();try{sessionStorage.setItem(BOTIGA.draftKey,JSON.stringify({d:D,step:step}))}catch(e){}}}
-  }else{view='done';renderDone();focusTitle();celebrate();say(_t('say.prepared',{id:o.id}));render()}
+  view='done';renderDone();focusTitle();celebrate();say(_t('say.prepared',{id:o.id}));render();
  }finally{finishing=false}
 }
 function focusTitle(){ck.querySelector('.ck-b').scrollTop=0;el('ck-title').focus({preventScroll:true})}
-/* ---- pagament amb targeta ----
-   iniciarPagamentStripe(comanda): ÚNIC punt d'entrada del pagament amb targeta. Ara és SIMULAT (cap xarxa, cap clau, cap càrrec).
-   Per connectar Stripe Checkout més endavant, amb una funció petita de Vercel (p. ex. /api/crear-checkout):
-   1) aquí, fer fetch('/api/crear-checkout',{method:'POST',body:JSON.stringify(comanda)}); la funció, amb la clau secreta NOMÉS al servidor,
-      recalcula els imports des de les línies (sku + unitCents) i crida stripe.checkout.sessions.create({mode:'payment',line_items,
-      success_url: origen+'/?reserva='+comanda.id, cancel_url: origen+'/?cancel='+comanda.id, customer_email, metadata:{reserva:comanda.id}}) i retorna session.url.
-   2) fer location.assign(session.url); en tornar amb ?reserva=CN-… es mostra la confirmació; un webhook (checkout.session.completed) marca la comanda com a pagada.
-   3) esborrar showPayTest() i el mode de prova. */
-async function iniciarPagamentStripe(comanda){
- return new Promise(function(resolve){showPayTest(comanda,function(ok){resolve({ok:ok,mode:'prova'})})});
-}
-function endPay(ok){var f=payCb;payCb=null;if(f)f(ok)} /* resol el pagament de prova (clic, Escape o tancar): mai depèn de l'esdeveniment 'close' */
-var payOrder=null;
-function showPayTest(o,cb,again){
- view='pay';exitAsk=false;payOrder=o;
- setHead(_t('pay.eyebrow'),_t('pay.title'),false);
- el('ckBody').innerHTML='<div class="testbadge" role="note"><b>'+_t('pay.badge')+'</b></div>'
-  +'<div class="paybox"><p class="serif pt">'+h(_t('res.one',{id:o.id}))+'</p><ul>'+o.lines.map(function(x){return '<li><span>'+h(x.qty)+' × '+h(histLine(x,true))+'</span><span>'+eur(x.qty*x.unitCents)+'</span></li>'}).join('')+'<li><span>'+_t('rv.del')+'</span><span>'+(o.totals.deliveryCents?eur(o.totals.deliveryCents):_t('free'))+'</span></li></ul>'
-  +'<p class="tot"><span>'+_t('total')+'</span><span>'+eur(o.totals.totalCents)+'</span></p>'
-  +'<p class="note2">'+_t('pay.note')+'</p></div>';
- el('ckFoot').hidden=false;
- el('ckFoot').innerHTML='<button type="button" class="btn-line ck-back" id="payBack">'+_t('pay.back')+'</button><button type="button" class="btn-pill ck-next" id="paySim">'+_t('pay.sim')+'</button>';
- if(!again){focusTitle();say(_t('pay.say'))}
- payCb=cb;
- el('payBack').addEventListener('click',function(){endPay(false)},{once:true});
- el('paySim').addEventListener('click',function(){endPay(true)},{once:true});
-}
+/* Sense pagament en línia: la botiga només reserva. El pagament i el lliurament s'acorden per WhatsApp o correu. */
 /* ---- confirmació ---- */
 function renderDone(){
  var o=store.order;if(!o)return;
- var paid=o.estat==='pagada-prova',sent=o.estat==='enviada',pending=o.estat==='preparada',pen=BOTIGA.contact.pendent;
+ var sent=o.estat==='enviada',pending=o.estat==='preparada';
  var nm=o.client.nom.split(' ')[0],txt=orderToText(o);
- setHead(pending?_t('done.almost'):(paid?(pen?_t('done.testDone'):_t('done.done')):_t('done.sent')),_t('done.thanks',{n:nm}),false);
- var b='<p class="sticker"><span class="sr">'+_t('res.num')+'</span>'+h(o.id)+'</p>',PEND='<span class="pend">'+CNL.pd().replace(/<[^>]+>/g,'')+'</span>';
- if(pending){
-  if(pen)b+=_t('done.pend.test').split('{P}').join(PEND).replace(/<span class="pd">([^<]*)<\/span>/g,'<span class="pend">$1</span>');
-  else b+=_t('done.pend.real',{email:h(BOTIGA.contact.email),wa:h(BOTIGA.contact.whatsapp)});
- }else if(paid)b+='<p class="status">'+_t('done.paidStatus')+'</p><p class="lead">'+_t('done.paid.lead')+'</p><p class="hint">'+(pen?_t('done.paid.hint.test').replace(/<span class="pd">([^<]*)<\/span>/g,'<span class="pend">$1</span>'):_t('done.paid.hint.real',{email:h(BOTIGA.contact.email)}))+'</p>';
+ setHead(pending?_t('done.almost'):_t('done.sent'),_t('done.thanks',{n:nm}),false);
+ var b='<p class="sticker"><span class="sr">'+_t('res.num')+'</span>'+h(o.id)+'</p>';
+ if(pending)b+=_t('done.pend.real');
  else b+='<p class="lead">'+_t('done.sent.lead',{email:h(o.client.email)})+'</p>';
- if(!sent)b+='<div class="sendrow">'+(pen?'':'<a class="btn-pill" id="ckMail" href="'+orderToMailto(o).url+'">'+_t('done.mail')+'</a><a class="btn-pill alt" id="ckWa" href="'+orderToWhatsapp(o)+'" target="_blank" rel="noopener">'+_t('done.wa')+'</a>')+'<button type="button" class="btn-pill alt" id="ckCopy">'+_t('done.copy')+'</button></div><p class="ok" id="ok" role="status"></p><p><button type="button" class="btn-line" id="ckDl">'+_t('done.dl')+'</button></p>'+(pending?'<p><button type="button" class="btn-line" id="ckDel">'+_t('done.del')+'</button></p>':'');
- b+='<ol class="tl"><li>'+(pen&&!sent?_t('done.tl1.test'):(paid?_t('done.tl1.paid'):_t('done.tl1.real')))+'</li><li>'+h(_t('done.tl2',{p:_t('prod.short')}))+'</li><li>'+(o.delivery.mode==='pickup'?_t('done.tl3.pick'):h(_t('done.tl3.ship',{p:o.delivery.address.poble})))+'</li></ol>';
+ if(!sent)b+='<div class="sendrow"><a class="btn-pill" id="ckWa" href="'+orderToWhatsapp(o)+'" target="_blank" rel="noopener">'+_t('done.wa')+'</a><a class="btn-pill alt" id="ckMail" href="'+orderToMailto(o).url+'">'+_t('done.mail')+'</a><button type="button" class="btn-pill alt" id="ckCopy">'+_t('done.copy')+'</button></div><p class="ok" id="ok" role="status"></p><p><button type="button" class="btn-line" id="ckDl">'+_t('done.dl')+'</button></p>'+(pending?'<p><button type="button" class="btn-line" id="ckDel">'+_t('done.del')+'</button></p>':'');
+ b+='<ol class="tl"><li>'+_t('done.tl1.real')+'</li><li>'+h(_t('done.tl2',{p:_t('prod.short')}))+'</li><li>'+(o.delivery.mode==='pickup'?_t('done.tl3.pick'):h(_t('done.tl3.ship',{p:o.delivery.address.poble})))+'</li></ol>';
  b+='<details class="msg"><summary>'+_t('done.msg')+'</summary><textarea id="summary" readonly aria-label="'+h(_t('done.msgA'))+'" lang="ca">'+h(txt)+'</textarea></details>';
  el('ckBody').innerHTML=b;
  el('ckFoot').hidden=false;
- el('ckFoot').innerHTML=pending?(pen?'<button type="button" class="btn-pill ck-next" id="ckDone">'+_t('done.saveClose')+'</button>':'<button type="button" class="btn-line ck-back" id="ckDone">'+_t('close')+'</button><button type="button" class="btn-pill ck-next" id="ckSent">'+_t('done.sentBtn')+'</button>'):'<button type="button" class="btn-pill ck-next" id="ckHome">'+_t('done.home')+'</button>';
+ el('ckFoot').innerHTML=pending?'<button type="button" class="btn-line ck-back" id="ckDone">'+_t('close')+'</button><button type="button" class="btn-pill ck-next" id="ckSent">'+_t('done.sentBtn')+'</button>':'<button type="button" class="btn-pill ck-next" id="ckHome">'+_t('done.home')+'</button>';
 }
 /* treu de la cistella només les peces d'aquesta reserva (no les afegides després) */
 function removeOrderLines(o){o.lines.forEach(function(l){var i=findIdx(l.sku);if(i<0)return;cart[i].qty-=l.qty;if(cart[i].qty<=0)cart.splice(i,1)})}
@@ -2548,7 +2497,6 @@ window.addEventListener('resize',measure);
 window.addEventListener('load',measure);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 if(window.ResizeObserver)new ResizeObserver(measure).observe(document.querySelector('main'));
-(function(){var c=document.getElementById('resumCopy');if(c&&BOTIGA.contact.pendent){c.setAttribute('data-i18n','resum.copy.test');c.textContent=_t('resum.copy.test')}})();
 var sharedIn=(function(){var q;try{q=new URLSearchParams(location.search)}catch(e){return false}
  var t=idxOf(TYPES,q.get('p')),m=idxOf(MOTIFS,q.get('e')),c=idxOf(COLORS,COLOR_ALIAS[q.get('c')]||q.get('c')),z=q.get('t'),any=false;
  if(t>-1){S.t=t;any=true}if(m>-1){S.m=m;any=true}if(c>-1){S.c=c;any=true}if(z&&SIZES.indexOf(z)>-1){S.s=z;any=true}
@@ -2564,7 +2512,6 @@ window.addEventListener('cn:lang',function(){
  if(rs.open){if(rsView)rsDetail(rsView,true);else if(!el('rsNo'))rsRender()}
  if(ck.open){
   if(view==='steps'&&!exitAsk){var a=document.activeElement,id=a&&a.id;renderStep();if(id&&el(id))el(id).focus({preventScroll:true})}
-  else if(view==='pay'&&payOrder)showPayTest(payOrder,payCb,true);
   else if(view==='done')renderDone();
  }
 });
